@@ -8,7 +8,8 @@ export type SightingStatus =
   | 'aprovado'
   | 'rejeitado'
 
-export type AnimalCondition = 'vivo' | 'morto' | 'ferido' | 'aparentemente_saudavel' | 'nao_avaliado'
+export type AnimalCondition =
+  'vivo' | 'morto' | 'ferido' | 'aparentemente_saudavel' | 'nao_avaliado'
 export type Behavior = 'parado' | 'fugindo' | 'defensivo' | 'agressivo' | 'escondido' | 'outro'
 
 export interface Profile {

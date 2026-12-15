@@ -3,8 +3,12 @@ import { useEffect, useState } from 'react'
 export function useOnlineStatus(): boolean {
   const [online, setOnline] = useState(navigator.onLine)
   useEffect(() => {
-    function goOnline() { setOnline(true) }
-    function goOffline() { setOnline(false) }
+    function goOnline() {
+      setOnline(true)
+    }
+    function goOffline() {
+      setOnline(false)
+    }
     window.addEventListener('online', goOnline)
     window.addEventListener('offline', goOffline)
     return () => {

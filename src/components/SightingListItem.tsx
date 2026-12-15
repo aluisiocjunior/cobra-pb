@@ -1,12 +1,7 @@
 import { Link } from 'react-router-dom'
 import SpeciesStamp from './SpeciesStamp'
 import type { SightingPublic } from '../lib/types'
-
-export function formatSightingDateTime(date: string | null, time: string | null): string | null {
-  if (!date) return null
-  const formatted = new Date(date).toLocaleDateString('pt-BR')
-  return time ? `${formatted} · ${time.slice(0, 5)}` : formatted
-}
+import { formatSightingDateTime } from '../lib/format'
 
 interface Props {
   sighting: SightingPublic
@@ -27,11 +22,19 @@ export default function SightingListItem({ sighting, showTime = true }: Props) {
   const subtitle = [sighting.municipio ?? '—', dateLabel].filter(Boolean).join(' · ')
   return (
     <Link to={`/registro/${sighting.id}`} className="list-row">
-      <div className="thumb">{sighting.primary_photo_url && <img src={sighting.primary_photo_url} alt="" />}</div>
+      <div className="thumb">
+        {sighting.primary_photo_url && <img src={sighting.primary_photo_url} alt="" />}
+      </div>
       <div style={{ flex: 1 }}>
-        <div className="list-row-title">{sighting.species_display_name ?? sighting.reported_name ?? 'Espécie não informada'}</div>
+        <div className="list-row-title">
+          {sighting.species_display_name ?? sighting.reported_name ?? 'Espécie não informada'}
+        </div>
         <div className="list-row-subtitle">{subtitle}</div>
-        <SpeciesStamp venomous={sighting.venomous_display} confirmed={sighting.identification_confirmed} size="sm" />
+        <SpeciesStamp
+          venomous={sighting.venomous_display}
+          confirmed={sighting.identification_confirmed}
+          size="sm"
+        />
       </div>
     </Link>
   )

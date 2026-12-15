@@ -1,32 +1,8 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import type { Profile } from '../lib/types'
-
-interface SignUpInput {
-  fullName: string
-  email: string
-  password: string
-  phone: string
-  city: string
-  state: string
-  notifyEnabled: boolean
-}
-
-interface AuthContextValue {
-  session: Session | null
-  profile: Profile | null
-  loading: boolean
-  isAuthenticated: boolean
-  isModeratorOrAdmin: boolean
-  isAdmin: boolean
-  signIn: (email: string, password: string) => Promise<{ error: string | null }>
-  signUp: (input: SignUpInput) => Promise<{ error: string | null }>
-  signOut: () => Promise<void>
-  refreshProfile: () => Promise<void>
-}
-
-const AuthContext = createContext<AuthContextValue | undefined>(undefined)
+import { AuthContext, type AuthContextValue, type SignUpInput } from './auth-context'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
@@ -102,12 +78,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext)
-  if (!ctx) throw new Error('useAuth deve ser usado dentro de AuthProvider')
-  return ctx
 }
 
 function traduzErro(msg: string): string {

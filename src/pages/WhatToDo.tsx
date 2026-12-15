@@ -33,10 +33,15 @@ export default function WhatToDo() {
   const [content, setContent] = useState(DEFAULT_CONTENT)
 
   useEffect(() => {
-    supabase.from('page_content').select('content').eq('key', 'o_que_fazer').maybeSingle().then(({ data }) => {
-      const c = (data as PageContent | null)?.content
-      if (c && c.trim()) setContent(c)
-    })
+    supabase
+      .from('page_content')
+      .select('content')
+      .eq('key', 'o_que_fazer')
+      .maybeSingle()
+      .then(({ data }) => {
+        const c = (data as PageContent | null)?.content
+        if (c && c.trim()) setContent(c)
+      })
   }, [])
 
   return (
@@ -49,10 +54,16 @@ export default function WhatToDo() {
       </div>
 
       <div className="banner banner-warn">
-        Foi picado ou está com alguém que foi? Vá direto para <Link to="/primeiros-socorros"><strong>Primeiros socorros</strong></Link>.
+        Foi picado ou está com alguém que foi? Vá direto para{' '}
+        <Link to="/primeiros-socorros">
+          <strong>Primeiros socorros</strong>
+        </Link>
+        .
       </div>
 
-      <Link to="/como-identificar" className="btn btn-outline">Como identificar uma cobra?</Link>
+      <Link to="/como-identificar" className="btn btn-outline">
+        Como identificar uma cobra?
+      </Link>
     </div>
   )
 }

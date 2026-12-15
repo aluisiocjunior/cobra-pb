@@ -23,20 +23,33 @@ export default function Explore() {
     setLoading(true)
     async function load() {
       if (tab === 'catalogo') {
-        const { data } = await supabase.from('species').select('*').eq('active', true).overlaps('occurrence_regions',['Paraíba','Caatinga']).order('common_name')
+        const { data } = await supabase
+          .from('species')
+          .select('*')
+          .eq('active', true)
+          .overlaps('occurrence_regions', ['Paraíba', 'Caatinga'])
+          .order('common_name')
         if (mounted) setSpecies((data as Species[]) ?? [])
       } else {
-        const { data } = await supabase.from('sightings_public').select('*').order('created_at', { ascending: false })
+        const { data } = await supabase
+          .from('sightings_public')
+          .select('*')
+          .order('created_at', { ascending: false })
         if (mounted) setSightings((data as SightingPublic[]) ?? [])
       }
       if (mounted) setLoading(false)
     }
     load()
-    return () => { mounted = false }
+    return () => {
+      mounted = false
+    }
   }, [tab])
 
   const filteredSpecies = useMemo(
-    () => species.filter((s) => (s.common_name + s.scientific_name).toLowerCase().includes(query.toLowerCase())),
+    () =>
+      species.filter((s) =>
+        (s.common_name + s.scientific_name).toLowerCase().includes(query.toLowerCase()),
+      ),
     [species, query],
   )
   const f = useSightingFilters(sightings)
@@ -48,14 +61,27 @@ export default function Explore() {
       </div>
 
       <div className="tab-row">
-        <button className={tab === 'catalogo' ? 'active' : ''} onClick={() => setParams({ tab: 'catalogo' })}>Catálogo</button>
-        <button className={tab === 'registros' ? 'active' : ''} onClick={() => setParams({ tab: 'registros' })}>Registros</button>
+        <button
+          className={tab === 'catalogo' ? 'active' : ''}
+          onClick={() => setParams({ tab: 'catalogo' })}
+        >
+          Catálogo
+        </button>
+        <button
+          className={tab === 'registros' ? 'active' : ''}
+          onClick={() => setParams({ tab: 'registros' })}
+        >
+          Registros
+        </button>
       </div>
 
       <div style={{ padding: '0.8rem 1.1rem' }}>
         {tab === 'catalogo' ? (
           <div className="field" style={{ position: 'relative', marginBottom: '0.7rem' }}>
-            <Search size={16} style={{ position: 'absolute', left: 12, top: 13, color: 'var(--cinza-fraco)' }} />
+            <Search
+              size={16}
+              style={{ position: 'absolute', left: 12, top: 13, color: 'var(--cinza-fraco)' }}
+            />
             <input
               className="input"
               style={{ paddingLeft: '2.1rem' }}
@@ -66,14 +92,23 @@ export default function Explore() {
           </div>
         ) : (
           <>
-            <button className="btn btn-outline btn-sm btn-auto" style={{ borderRadius: '8px', marginBottom: '0.7rem' }} onClick={() => setShowFilters((v) => !v)}>
-              <Filter size={13} /> Filtros{f.activeFilterCount > 0 ? ` (${f.activeFilterCount})` : ''}
+            <button
+              className="btn btn-outline btn-sm btn-auto"
+              style={{ borderRadius: '8px', marginBottom: '0.7rem' }}
+              onClick={() => setShowFilters((v) => !v)}
+            >
+              <Filter size={13} /> Filtros
+              {f.activeFilterCount > 0 ? ` (${f.activeFilterCount})` : ''}
             </button>
             {showFilters && <SightingFilterPanel f={f} onClose={() => setShowFilters(false)} />}
           </>
         )}
 
-        <Link to="/mapa" className="btn btn-outline btn-sm btn-auto" style={{ borderRadius: '8px' }}>
+        <Link
+          to="/mapa"
+          className="btn btn-outline btn-sm btn-auto"
+          style={{ borderRadius: '8px' }}
+        >
           <MapPinned size={14} /> Ver no mapa
         </Link>
       </div>
@@ -84,7 +119,9 @@ export default function Explore() {
         <div className="species-grid">
           {filteredSpecies.map((s) => (
             <Link to={`/explorar/especie/${s.id}`} className="species-card" key={s.id}>
-              <div className="thumb">{s.image_url && <img src={s.image_url} alt={s.common_name} />}</div>
+              <div className="thumb">
+                {s.image_url && <img src={s.image_url} alt={s.common_name} />}
+              </div>
               <div className="body">
                 <div className="common">{s.common_name}</div>
                 <div className="sci">{s.scientific_name}</div>
@@ -92,14 +129,24 @@ export default function Explore() {
               </div>
             </Link>
           ))}
-          {filteredSpecies.length === 0 && <p className="center-note">Nenhuma espécie encontrada.</p>}
+          {filteredSpecies.length === 0 && (
+            <p className="center-note">Nenhuma espécie encontrada.</p>
+          )}
         </div>
       )}
 
       {!loading && tab === 'registros' && (
         <div className="sighting-list">
-          {f.filtered.map((r) => <SightingListItem sighting={r} showTime={false} key={r.id} />)}
-          {f.filtered.length === 0 && <p className="center-note">{sightings.length === 0 ? 'Nenhum registro publicado ainda.' : 'Nenhum registro corresponde aos filtros selecionados.'}</p>}
+          {f.filtered.map((r) => (
+            <SightingListItem sighting={r} showTime={false} key={r.id} />
+          ))}
+          {f.filtered.length === 0 && (
+            <p className="center-note">
+              {sightings.length === 0
+                ? 'Nenhum registro publicado ainda.'
+                : 'Nenhum registro corresponde aos filtros selecionados.'}
+            </p>
+          )}
         </div>
       )}
     </div>

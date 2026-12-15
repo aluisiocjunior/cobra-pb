@@ -24,7 +24,7 @@ registerRoute(
   new StaleWhileRevalidate({
     cacheName: 'api-cache',
     plugins: [new ExpirationPlugin({ maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 })],
-  })
+  }),
 )
 
 // Fotos de espécies e avistamentos (Supabase Storage + Wikimedia): cache
@@ -36,7 +36,7 @@ registerRoute(
   new CacheFirst({
     cacheName: 'image-cache',
     plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 30 })],
-  })
+  }),
 )
 
 // Tiles do mapa (OpenStreetMap): cache para permitir consultar o mapa já
@@ -46,7 +46,7 @@ registerRoute(
   new CacheFirst({
     cacheName: 'map-tiles-cache',
     plugins: [new ExpirationPlugin({ maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 14 })],
-  })
+  }),
 )
 
 // Navegação (trocar de tela no app): tenta rede primeiro, cai para o
@@ -64,7 +64,10 @@ self.addEventListener('push', (event: PushEvent) => {
   try {
     data = event.data ? event.data.json() : {}
   } catch {
-    data = { title: 'É uma cobra venenosa?', body: event.data?.text() ?? 'Novo registro de serpente na Paraíba.' }
+    data = {
+      title: 'É uma cobra venenosa?',
+      body: event.data?.text() ?? 'Novo registro de serpente na Paraíba.',
+    }
   }
   const title = data.title ?? 'É uma cobra venenosa?'
   const options: NotificationOptions = {
@@ -88,6 +91,6 @@ self.addEventListener('notificationclick', (event: NotificationEvent) => {
         }
       }
       return self.clients.openWindow(url)
-    })
+    }),
   )
 })

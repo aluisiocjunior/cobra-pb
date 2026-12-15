@@ -35,8 +35,12 @@ export default function PhotoUploader({ items, onChange, maxItems = 8 }: Props) 
       const processed = await Promise.all(
         incoming.map(async (file) => {
           const finalFile = await compressImage(file)
-          return { file: finalFile, previewUrl: URL.createObjectURL(finalFile), mediaType: classify(finalFile) }
-        })
+          return {
+            file: finalFile,
+            previewUrl: URL.createObjectURL(finalFile),
+            mediaType: classify(finalFile),
+          }
+        }),
       )
       onChange([...items, ...processed])
     } finally {
@@ -60,22 +64,43 @@ export default function PhotoUploader({ items, onChange, maxItems = 8 }: Props) 
             ) : it.mediaType === 'foto' ? (
               <img src={it.previewUrl} alt={`Mídia ${idx + 1}`} />
             ) : (
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', fontSize: '0.65rem', padding: '0.3rem', textAlign: 'center' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  height: '100%',
+                  fontSize: '0.65rem',
+                  padding: '0.3rem',
+                  textAlign: 'center',
+                }}
+              >
                 {it.file?.name ?? 'Anexo'}
               </div>
             )}
-            <button type="button" className="remove-btn" onClick={() => removeAt(idx)} aria-label="Remover">
+            <button
+              type="button"
+              className="remove-btn"
+              onClick={() => removeAt(idx)}
+              aria-label="Remover"
+            >
               <X size={12} />
             </button>
           </div>
         ))}
         {items.length < maxItems && (
           <>
-            <div className={`photo-tile add-tile${compressing ? ' add-tile-busy' : ''}`} onClick={() => !compressing && cameraRef.current?.click()}>
+            <div
+              className={`photo-tile add-tile${compressing ? ' add-tile-busy' : ''}`}
+              onClick={() => !compressing && cameraRef.current?.click()}
+            >
               {compressing ? <Loader2 size={20} className="spin" /> : <Camera size={20} />}
               {compressing ? 'Otimizando…' : 'Câmera'}
             </div>
-            <div className={`photo-tile add-tile${compressing ? ' add-tile-busy' : ''}`} onClick={() => !compressing && galleryRef.current?.click()}>
+            <div
+              className={`photo-tile add-tile${compressing ? ' add-tile-busy' : ''}`}
+              onClick={() => !compressing && galleryRef.current?.click()}
+            >
               {compressing ? <Loader2 size={20} className="spin" /> : <ImagePlus size={20} />}
               {compressing ? 'Otimizando…' : 'Galeria'}
             </div>
@@ -89,7 +114,10 @@ export default function PhotoUploader({ items, onChange, maxItems = 8 }: Props) 
         accept="image/*,video/*"
         capture="environment"
         style={{ display: 'none' }}
-        onChange={(e) => { addFiles(e.target.files); e.target.value = '' }}
+        onChange={(e) => {
+          addFiles(e.target.files)
+          e.target.value = ''
+        }}
       />
       <input
         ref={galleryRef}
@@ -97,9 +125,15 @@ export default function PhotoUploader({ items, onChange, maxItems = 8 }: Props) 
         accept="image/*,video/*,.pdf"
         multiple
         style={{ display: 'none' }}
-        onChange={(e) => { addFiles(e.target.files); e.target.value = '' }}
+        onChange={(e) => {
+          addFiles(e.target.files)
+          e.target.value = ''
+        }}
       />
-      <p className="field hint">A primeira imagem da lista será usada como foto principal. Fotos são otimizadas automaticamente antes do envio para economizar dados.</p>
+      <p className="field hint">
+        A primeira imagem da lista será usada como foto principal. Fotos são otimizadas
+        automaticamente antes do envio para economizar dados.
+      </p>
     </div>
   )
 }

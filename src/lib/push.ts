@@ -24,7 +24,8 @@ export function isStandalone(): boolean {
   return window.matchMedia('(display-mode: standalone)').matches || nav.standalone === true
 }
 
-export type PushStatus = 'unsupported' | 'ios-needs-install' | 'denied' | 'subscribed' | 'not-subscribed'
+export type PushStatus =
+  'unsupported' | 'ios-needs-install' | 'denied' | 'subscribed' | 'not-subscribed'
 
 export async function getPushStatus(): Promise<PushStatus> {
   const hasPushApi = 'serviceWorker' in navigator && 'PushManager' in window
@@ -43,7 +44,11 @@ export async function getPushStatus(): Promise<PushStatus> {
 export async function subscribeToPush(userId: string): Promise<{ ok: boolean; error?: string }> {
   if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
     if (isIOS() && !isStandalone()) {
-      return { ok: false, error: 'No iPhone/iPad, primeiro adicione o app à Tela de Início (toque em Compartilhar, depois "Adicionar à Tela de Início") e abra-o a partir do ícone antes de ativar as notificações.' }
+      return {
+        ok: false,
+        error:
+          'No iPhone/iPad, primeiro adicione o app à Tela de Início (toque em Compartilhar, depois "Adicionar à Tela de Início") e abra-o a partir do ícone antes de ativar as notificações.',
+      }
     }
     return { ok: false, error: 'Este navegador não suporta notificações push.' }
   }
@@ -59,10 +64,12 @@ export async function subscribeToPush(userId: string): Promise<{ ok: boolean; er
       applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY) as BufferSource,
     })
   }
-  const { error } = await supabase.from('push_tokens').upsert(
-    { user_id: userId, token: JSON.stringify(sub) },
-    { onConflict: 'user_id,token', ignoreDuplicates: true }
-  )
+  const { error } = await supabase
+    .from('push_tokens')
+    .upsert(
+      { user_id: userId, token: JSON.stringify(sub) },
+      { onConflict: 'user_id,token', ignoreDuplicates: true },
+    )
   if (error) return { ok: false, error: error.message }
   return { ok: true }
 }

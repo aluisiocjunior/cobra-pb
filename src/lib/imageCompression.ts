@@ -27,7 +27,9 @@ export async function compressImage(file: File, maxDimension = 1600, quality = 0
   ctx.drawImage(bitmap, 0, 0, width, height)
   bitmap.close()
 
-  const blob: Blob | null = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality))
+  const blob: Blob | null = await new Promise((resolve) =>
+    canvas.toBlob(resolve, 'image/jpeg', quality),
+  )
   if (!blob) return file
 
   // Se a compressão não ajudou (ex.: imagem já pequena/compacta), mantém a original.
