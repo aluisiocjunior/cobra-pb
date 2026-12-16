@@ -20,7 +20,7 @@ Catálogo e conteúdo educativo baseados no guia técnico "É uma Cobra Peçonhe
 
 ### Alterado
 
-- Textos de identificação, habitat e distribuição das espécies existentes conforme o guia.
+- Catálogo restrito às espécies do guia, com nomes populares e textos conforme o documento.
   `Lachesis muta` passou a `Lachesis rhombeata`; `Crotalus durissus cascavella`, a
   `Crotalus durissus`; `Bothrops erythromelas` agora é "Jararaca-da-seca".
 - "Como identificar uma cobra?" reescrita: fosseta loreal, corais verdadeiras x falsas,
@@ -30,8 +30,8 @@ Catálogo e conteúdo educativo baseados no guia técnico "É uma Cobra Peçonhe
 
 ### Pendências
 
-- Seis espécies do catálogo anterior (jiboia, muçurana, coral-falsa E. aesculapii, cobra-d'água,
-  cobra-cipó O. aeneus, caninana) não constam no guia e aguardam validação de ocorrência.
+- Seis espécies do catálogo anterior (jiboia, muçurana, falsa-coral E. aesculapii, cobra-d'água,
+  cobra-cipó O. aeneus, caninana) foram desativadas por não constarem no guia; reativáveis no admin.
 - Campos de crédito e mapa ainda não editáveis no painel admin.
 
 ## [1.0.0] - 2026-12-15

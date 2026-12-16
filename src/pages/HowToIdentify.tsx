@@ -18,21 +18,6 @@ function Figure({ src, alt, caption }: FigureProps) {
 
 const CREDIT = 'Desenho: Washington L. S. Vieira.'
 
-const OTHER_CLUES = [
-  {
-    title: 'Coloração e padrões',
-    text: 'Cores e padrões variam dentro da mesma espécie e mudam com a idade. Use-os apenas para comparar com o catálogo, nunca como único critério.',
-  },
-  {
-    title: 'Comportamento',
-    text: 'Postura defensiva, imobilidade, fuga ou som de chocalho indicam o risco imediato, mais do que a espécie em si.',
-  },
-  {
-    title: 'Ambiente e localização',
-    text: 'Caatinga, Mata Atlântica, área urbana ou plantação ajudam a restringir as espécies prováveis. Consulte no catálogo onde cada uma já foi registrada na Paraíba.',
-  },
-]
-
 export default function HowToIdentify() {
   return (
     <div className="page guide-section">
@@ -47,9 +32,8 @@ export default function HowToIdentify() {
 
       <div className="banner banner-warn">
         <AlertTriangle size={16} style={{ verticalAlign: '-3px', marginRight: '0.3rem' }} />A regra
-        principal para evitar acidentes é considerar toda serpente como peçonhenta e manter
-        distância. Em caso de dúvida, não manipule o animal: a identificação oficial é feita por um
-        especialista.
+        principal para evitar acidentes é considerar toda serpente como peçonhenta, evitando o
+        contato e o manuseio do animal.
       </div>
 
       <h2>Fosseta loreal: sinal das Viperidae</h2>
@@ -137,15 +121,11 @@ export default function HowToIdentify() {
         vermelho, e não branco. Veja as três no catálogo.
       </p>
 
-      <h2>Outras pistas</h2>
-      <div style={{ display: 'grid', gap: '0.7rem', margin: '0.6rem 0 1.2rem' }}>
-        {OTHER_CLUES.map((c) => (
-          <div className="card" key={c.title}>
-            <h3>{c.title}</h3>
-            <p style={{ margin: 0, fontSize: '0.88rem' }}>{c.text}</p>
-          </div>
-        ))}
-      </div>
+      <h2>Resumo</h2>
+      <p>
+        Se a serpente tem fosseta loreal, ou anéis vermelho, preto e branco que se estendem do dorso
+        até o ventre, trata-se certamente de uma espécie peçonhenta. Recomenda-se cautela.
+      </p>
 
       <Link to="/explorar" className="btn btn-primary">
         Consultar o catálogo de espécies
