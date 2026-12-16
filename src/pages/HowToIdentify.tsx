@@ -24,6 +24,12 @@ export default function HowToIdentify() {
       <span className="eyebrow">Educação</span>
       <h1>Como identificar uma cobra?</h1>
       <p>
+        Este guia ajuda a identificar as serpentes causadoras de acidentes ofídicos no estado da
+        Paraíba e foi pensado para profissionais de saúde, como médicos e enfermeiros, e para a
+        população em geral, principalmente na área rural. A primeira pergunta a responder é: como
+        saber se uma cobra é peçonhenta?
+      </p>
+      <p>
         Na Paraíba existem 71 espécies de serpentes, mas só 15 oferecem risco de acidente para
         pessoas e animais domésticos. Dessas, 8 têm importância médica por poderem causar acidentes
         graves: 5 da família Viperidae (cascavel, jararacas e surucucu) e 3 corais verdadeiras
@@ -60,6 +66,12 @@ export default function HowToIdentify() {
         caption={`Cabeça de coral verdadeira (Elapidae). ${CREDIT}`}
       />
 
+      <Figure
+        src="/identificacao/corais-comparacao-cabecas.jpg"
+        alt="Vistas dorsal, lateral e ventral da cabeça e do início do corpo das três corais verdadeiras"
+        caption={`Comparação entre as cabeças e o padrão de cor das corais verdadeiras da Paraíba. Vistas dorsal, lateral e ventral: A e B, Micrurus potyguara; C e D, M. ibiboboca; E e F, M. bonita. ${CREDIT}`}
+      />
+
       <h2>Dipsadidae: só um especialista confirma</h2>
       <p>
         As outras 7 espécies de risco têm a cabeça com escamas grandes e de tamanhos diferentes e
@@ -86,11 +98,13 @@ export default function HowToIdentify() {
 
       <h2>Coral verdadeira ou falsa coral?</h2>
       <p>
-        Na Paraíba, três falsas corais (gênero Oxyrhopus) podem ser confundidas com as três corais
-        verdadeiras (gênero Micrurus). A cabeça das verdadeiras é larga, com focinho curto e olhos
-        pequenos, e os anéis são bem organizados e chegam ao ventre. Nas falsas, a cabeça é
-        alongada, os olhos são grandes e os anéis são irregulares e não chegam ao ventre, que
-        costuma ser branco.
+        Na Paraíba, as três falsas corais (gênero Oxyrhopus) podem ser confundidas com as três
+        corais verdadeiras (gênero Micrurus), por apresentarem cores semelhantes: vermelho, branco e
+        preto. A cabeça das verdadeiras é robusta e larga, com focinho curto e olhos bem pequenos. A
+        das falsas é alongada, menos larga, e os olhos são relativamente grandes. Ambas têm tríades,
+        mas só nas verdadeiras elas são bem organizadas e circundam todo o corpo, de forma contínua,
+        do dorso ao ventre. Nas falsas os anéis são desorganizados e não chegam ao ventre, que é
+        completamente branco (imaculado).
       </p>
       <div className="figure-pair">
         <Figure
@@ -114,6 +128,19 @@ export default function HowToIdentify() {
           src="/identificacao/coral-x-falsa-corpo-b.jpg"
           alt="Corpo de falsa coral com ventre branco"
           caption="B: falsa coral (O. trigeminus), ventre branco."
+        />
+      </div>
+      <p>Vista geral de exemplares vivos dos dois gêneros:</p>
+      <div className="figure-pair">
+        <Figure
+          src="/identificacao/coral-x-falsa-vivas-a.jpg"
+          alt="Exemplar vivo de Micrurus bonita"
+          caption="A: Micrurus bonita, a coral verdadeira mais comum do estado."
+        />
+        <Figure
+          src="/identificacao/coral-x-falsa-vivas-b.jpg"
+          alt="Exemplar vivo de Oxyrhopus trigeminus"
+          caption="B: Oxyrhopus trigeminus, a falsa coral mais comum do estado. Fotos: Gentil Filho."
         />
       </div>
       <p>
