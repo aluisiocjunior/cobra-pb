@@ -1,71 +1,28 @@
 import { Phone } from 'lucide-react'
-import type { ComponentType } from 'react'
+import { CARE_HEADING, GUIDE_TITLE } from '../content/guide'
 import { usePageContent } from '../lib/queries'
-import {
-  IconAfasteSe,
-  IconAtendimentoMedico,
-  IconLaveMaos,
-  IconNaoRemedioCaseiro,
-  IconNaoTorniquete,
-} from '../components/SafetyIcons'
 
-/** Conteúdo conforme o guia técnico "É uma Cobra Peçonhenta?". */
-const DEFAULT_CONTENT = `No caso de acidente, algumas ações devem ser tomadas. A primeira é acalmar a vítima, mantendo-a em repouso, ou tendo um esforço mínimo, dessa forma evitando que os batimentos cardíacos acelerem e o veneno se espalhe com mais rapidez. Em seguida, deve-se procurar atendimento médico em hospitais especializados. Também é apropriado lavar o local da picada com água e sabão. Estes são todos os primeiros socorros que uma vítima de acidente ofídico deve receber.
+/** Texto do guia (últimos dois parágrafos da seção); o texto editável vem de `page_content`. */
+const DEFAULT_CONTENT = `No caso de acidente, algumas ações devem ser tomadas. A primeira é acalmar a vítima, mantendo-a em repouso, ou tendo um esforço mínimo, dessa forma evitando que os batimentos cardíacos acelerem e o veneno se espalhe com mais rapidez. Em seguida, deve-se procurar atendimento médico em hospitais especializados. Também é apropriado lavar o local da picada com água e sabão. Estes são todos os primeiros socorros que um a vítima de acidente ofídico deve receber.
 
-Práticas como, garrotes e torniquetes, assim como o uso de ervas, fumo e outras substâncias não devem ser feitas em nenhuma hipótese. Uma vez que estas medidas, além de ineficazes, podem piorar o estado de saúde da vítima.`
-
-interface Step {
-  Icon: ComponentType<{ size?: number }>
-  label: string
-}
-
-const DO_STEPS: Step[] = [
-  { Icon: IconAfasteSe, label: 'Acalme a vítima e mantenha-a em repouso' },
-  { Icon: IconAtendimentoMedico, label: 'Procure atendimento médico em hospitais especializados' },
-  { Icon: IconLaveMaos, label: 'Lave o local da picada com água e sabão' },
-]
-
-const DONT_STEPS: Step[] = [
-  { Icon: IconNaoTorniquete, label: 'Garrotes e torniquetes' },
-  { Icon: IconNaoRemedioCaseiro, label: 'Ervas, fumo e outras substâncias' },
-]
-
-function StepGrid({ steps }: { steps: Step[] }) {
-  return (
-    <div className="step-grid">
-      {steps.map(({ Icon, label }) => (
-        <div key={label} className="card step-card">
-          <Icon size={38} />
-          <p>{label}</p>
-        </div>
-      ))}
-    </div>
-  )
-}
+Práticas como, garrotes e torniquetes, assim como o uso de ervas, fumo e outras substancias não devem ser feitas em nenhuma hipótese. Uma vez que estas medidas, além de ineficazes, podem piorar o estado de saúde da vítima.`
 
 export default function FirstAid() {
   const content = usePageContent('primeiros_socorros', DEFAULT_CONTENT)
 
   return (
     <div className="page">
-      <span className="eyebrow">Emergência</span>
+      <span className="eyebrow">{GUIDE_TITLE}</span>
       <h1>Primeiros socorros</h1>
 
-      <a href="tel:192" className="samu-btn" style={{ marginBottom: '1.3rem' }}>
+      <a href="tel:192" className="samu-btn mb-lg">
         <Phone size={20} /> LIGAR PARA O SAMU — 192
       </a>
 
-      <h2 className="text-md">O que fazer</h2>
-      <StepGrid steps={DO_STEPS} />
-
-      <h2 style={{ fontSize: '0.95rem', color: 'var(--vermelho)' }}>Nunca faça</h2>
-      <StepGrid steps={DONT_STEPS} />
-
-      <div className="card" style={{ marginBottom: '1.1rem' }}>
+      <h2 className="guide-heading-2">{CARE_HEADING}</h2>
+      <div className="card mb-lg">
         <p className="prose-text">{content}</p>
       </div>
-
-      <p className="field hint">Conteúdo baseado no guia técnico “É uma Cobra Peçonhenta?”.</p>
     </div>
   )
 }

@@ -41,6 +41,7 @@ Requer Node 20 ou superior.
 src/
   components/     Componentes reutilizáveis (NavBar, PhotoUploader, SpeciesStamp…)
   context/        Autenticação: auth-context.ts, AuthContext.tsx (provider), useAuth.ts
+  content/        Conteúdo do guia técnico transcrito do documento (guide.ts)
   lib/            Cliente Supabase, consultas (queries.ts), useFetch, tipos, formatação, push
   pages/          Uma rota por arquivo; subpastas agrupam as partes de cada tela:
                   admin/ (abas do painel), profile/, register/ (assistente) e species-admin/

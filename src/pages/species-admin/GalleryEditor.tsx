@@ -40,10 +40,10 @@ export default function GalleryEditor({ speciesId, name }: { speciesId: string; 
     }
   }
 
-  async function saveCredit(photo: SpeciesPhoto, credit: string) {
-    const value = credit.trim() || null
-    if (value === (photo.credit ?? null)) return
-    await supabase.from('species_photos').update({ credit: value }).eq('id', photo.id)
+  async function saveCaption(photo: SpeciesPhoto, caption: string) {
+    const value = caption.trim() || null
+    if (value === (photo.caption ?? null)) return
+    await supabase.from('species_photos').update({ caption: value }).eq('id', photo.id)
     reload()
   }
 
@@ -65,9 +65,9 @@ export default function GalleryEditor({ speciesId, name }: { speciesId: string; 
             </div>
             <input
               className="input fill"
-              defaultValue={photo.credit ?? ''}
-              placeholder="Crédito da foto (autor, local)"
-              onBlur={(e) => saveCredit(photo, e.target.value)}
+              defaultValue={photo.caption ?? ''}
+              placeholder="Legenda da foto"
+              onBlur={(e) => saveCaption(photo, e.target.value)}
             />
             <button
               type="button"

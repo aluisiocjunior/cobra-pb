@@ -1,4 +1,3 @@
-import { speciesThumb } from '../lib/images'
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Search, MapPinned, Filter } from 'lucide-react'
@@ -6,8 +5,8 @@ import { fetchCatalog, fetchRecentSightings } from '../lib/queries'
 import { useFetch } from '../lib/useFetch'
 import { useLoadMore } from '../lib/useLoadMore'
 import LoadMoreButton from '../components/LoadMoreButton'
+import GuideCatalog from '../components/GuideCatalog'
 import { useSightingFilters } from '../lib/useSightingFilters'
-import SpeciesStamp from '../components/SpeciesStamp'
 import SightingFilterPanel from '../components/SightingFilterPanel'
 import SightingListItem from '../components/SightingListItem'
 
@@ -26,13 +25,6 @@ export default function Explore() {
   const sightings = records.items
   const loading = tab === 'catalogo' ? catalog.loading : records.loading && sightings.length === 0
 
-  const filteredSpecies = useMemo(
-    () =>
-      species.filter((s) =>
-        (s.common_name + s.scientific_name).toLowerCase().includes(query.toLowerCase()),
-      ),
-    [species, query],
-  )
   const f = useSightingFilters(sightings)
 
   return (
@@ -92,32 +84,7 @@ export default function Explore() {
 
       {loading && <p className="center-note">Carregando…</p>}
 
-      {!loading && tab === 'catalogo' && (
-        <div className="species-grid">
-          {filteredSpecies.map((s) => (
-            <Link to={`/explorar/especie/${s.id}`} className="species-card" key={s.id}>
-              <div className="thumb">
-                {s.image_url && (
-                  <img
-                    src={speciesThumb(s.image_url) ?? undefined}
-                    alt={s.common_name}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
-              </div>
-              <div className="body">
-                <div className="common">{s.common_name}</div>
-                <div className="sci">{s.scientific_name}</div>
-                <SpeciesStamp venomous={s.venomous} confirmed size="sm" />
-              </div>
-            </Link>
-          ))}
-          {filteredSpecies.length === 0 && (
-            <p className="center-note">Nenhuma espécie encontrada.</p>
-          )}
-        </div>
-      )}
+      {!loading && tab === 'catalogo' && <GuideCatalog species={species} query={query} />}
 
       {!loading && tab === 'registros' && (
         <div className="sighting-list">

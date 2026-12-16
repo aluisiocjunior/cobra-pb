@@ -3,6 +3,32 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento
 [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.4.0] - 2026-12-19
+
+Conteúdo literal do guia técnico "É uma Cobra Peçonhenta?".
+
+### Alterado
+
+- Textos das 18 espécies, legendas das fotos, legendas dos mapas e das figuras, "Como identificar",
+  "O que fazer" e "Primeiros socorros" passam a reproduzir o documento sem alterações, inclusive a
+  grafia original (por exemplo "5 espécies de Jararacas" na introdução, "Verdaderia", "Dryopylax").
+- Catálogo organizado como no guia: família, gênero e parágrafos de abertura de cada grupo.
+- Página da espécie mostra a descrição completa, a legenda da foto e a legenda do mapa do guia.
+- Colunas renomeadas: `species.photo_credit` para `photo_caption` e `species_photos.credit` para
+  `caption`; nova coluna `species.distribution_map_caption`.
+- Conteúdo em `src/content/guide.ts`, gerado a partir do documento.
+
+### Removido
+
+- Textos que não constam no guia: resumos de habitat, identificação e regiões, dicas e avisos extras
+  em "Como identificar", "O que fazer" e "Primeiros socorros" (cartões de passos, aviso de picada e
+  botões de navegação) e o rodapé de fonte. Mantidos por decisão do produto: botão do SAMU,
+  contadores de registros e selo de classificação.
+
+### Banco
+
+- Migração `20261219_guia_literal.sql`.
+
 ## [1.3.0] - 2026-12-18
 
 LGPD, paginação, administração de espécies e organização do código.

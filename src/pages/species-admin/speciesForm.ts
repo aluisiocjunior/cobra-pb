@@ -9,8 +9,9 @@ export interface SpeciesFormState {
   genus: string
   venomous: boolean
   image_url: string
-  photo_credit: string
+  photo_caption: string
   distribution_map_url: string
+  distribution_map_caption: string
   description: string
   identification_features: string
   habitat: string
@@ -27,8 +28,9 @@ export const EMPTY_SPECIES_FORM: SpeciesFormState = {
   genus: '',
   venomous: false,
   image_url: '',
-  photo_credit: '',
+  photo_caption: '',
   distribution_map_url: '',
+  distribution_map_caption: '',
   description: '',
   identification_features: '',
   habitat: '',
@@ -46,8 +48,9 @@ export function formFromSpecies(s: Species): SpeciesFormState {
     genus: s.genus ?? '',
     venomous: s.venomous,
     image_url: s.image_url ?? '',
-    photo_credit: s.photo_credit ?? '',
+    photo_caption: s.photo_caption ?? '',
     distribution_map_url: s.distribution_map_url ?? '',
+    distribution_map_caption: s.distribution_map_caption ?? '',
     description: s.description ?? '',
     identification_features: s.identification_features ?? '',
     habitat: s.habitat ?? '',
@@ -72,8 +75,9 @@ export function speciesPayload(form: SpeciesFormState) {
     genus: orNull(form.genus),
     venomous: form.venomous,
     image_url: orNull(form.image_url),
-    photo_credit: orNull(form.photo_credit),
+    photo_caption: orNull(form.photo_caption),
     distribution_map_url: orNull(form.distribution_map_url),
+    distribution_map_caption: orNull(form.distribution_map_caption),
     description: orNull(form.description),
     identification_features: orNull(form.identification_features),
     habitat: orNull(form.habitat),

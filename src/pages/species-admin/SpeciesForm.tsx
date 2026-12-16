@@ -75,8 +75,11 @@ export default function SpeciesForm({
         maxDimension={960}
         onError={onError}
       />
-      <Field label="Crédito da foto principal">
-        <input {...text('photo_credit')} placeholder="Autor (município, UF)" />
+      <Field label="Legenda da foto principal">
+        <textarea
+          {...text('photo_caption')}
+          placeholder="Exemplar de …, registrado no município de … (Foto: autor)"
+        />
       </Field>
       {form.id && <GalleryEditor speciesId={form.id} name={form.common_name} />}
       <ImageField
@@ -87,6 +90,9 @@ export default function SpeciesForm({
         maxDimension={800}
         onError={onError}
       />
+      <Field label="Legenda do mapa">
+        <textarea {...text('distribution_map_caption')} />
+      </Field>
 
       <Field label="Descrição">
         <textarea {...text('description')} />

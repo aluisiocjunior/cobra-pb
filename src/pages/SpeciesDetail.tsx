@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase'
 import type { Species, SpeciesPhoto } from '../lib/types'
 import { useFetch } from '../lib/useFetch'
 import SpeciesStamp from '../components/SpeciesStamp'
+
 interface SpeciesPage {
   species: Species | null
   photos: SpeciesPhoto[]
@@ -25,117 +26,103 @@ async function fetchSpeciesPage(id: string): Promise<SpeciesPage> {
   }
 }
 
+/** Seção com título (usada apenas para dados próprios do app e campos do catálogo). */
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="species-section">
+      <h3 className="micro-label">{title}</h3>
+      <div className="text-base">{children}</div>
+    </div>
+  )
+}
+
 export default function SpeciesDetail() {
   const { id = '' } = useParams()
   const { data, loading } = useFetch(() => fetchSpeciesPage(id), id)
   const species = data?.species ?? null
   const photos = data?.photos ?? []
-  const muns = data?.municipios ?? []
+  const municipios = data?.municipios ?? []
   if (loading) return <p className="center-note">Carregando…</p>
   if (!species) return <p className="center-note">Espécie não encontrada.</p>
-  const backStyle: React.CSSProperties = {
-    position: 'absolute',
-    top: 12,
-    left: 12,
-    background: 'rgba(255,255,255,0.92)',
-    borderRadius: '999px',
-    padding: '0.3rem 0.8rem',
-    fontSize: '0.78rem',
-    fontWeight: 700,
-    textDecoration: 'none',
-    color: 'var(--preto)',
-    border: '1px solid var(--cinza-linha)',
-  }
+
   return (
     <div>
-      <div style={{ position: 'relative' }}>
-        <div style={{ aspectRatio: '4/3', background: 'var(--cinza-linha)', overflow: 'hidden' }}>
+      <div className="species-hero">
+        <div className="species-hero-photo">
           {species.image_url && (
             <img src={species.image_url} alt={species.common_name} className="cover" />
           )}
         </div>
-        {species.photo_credit && <p className="photo-credit">Foto: {species.photo_credit}</p>}
-        <Link to="/explorar" style={backStyle}>
+        {species.photo_caption && <p className="photo-caption">{species.photo_caption}</p>}
+        <Link to="/explorar" className="back-pill">
           ← Catálogo
         </Link>
       </div>
       <div className="page">
         <SpeciesStamp venomous={species.venomous} confirmed />
         <h1 className="mt-sm">{species.common_name}</h1>
-        <p style={{ fontStyle: 'italic', color: 'var(--cinza-fraco)', marginTop: '-0.4rem' }}>
+        <p className="species-scientific">
           {species.scientific_name}
           {species.family ? ` · ${species.family}` : ''}
         </p>
+
+        {species.description && (
+          <p className="prose-text species-description">{species.description}</p>
+        )}
+
         {photos.length > 0 && (
-          <div className="photo-grid mb-lg">
-            {photos.map((p) => (
-              <div className="photo-tile" key={p.id}>
-                <img src={p.url} alt={species.common_name} />
-                {p.credit && <span className="photo-credit">Foto: {p.credit}</span>}
-              </div>
+          <div className="stack mb-lg">
+            {photos.map((photo) => (
+              <figure className="figure" key={photo.id}>
+                <img src={photo.url} alt={species.common_name} loading="lazy" />
+                {photo.caption && <figcaption>{photo.caption}</figcaption>}
+              </figure>
             ))}
           </div>
         )}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '0.6rem',
-            marginBottom: '1.2rem',
-          }}
-        >
+
+        {species.distribution_map_url && (
+          <figure className="figure mb-lg">
+            <img
+              src={species.distribution_map_url}
+              alt={`Mapa de ocorrência de ${species.common_name} na Paraíba`}
+              loading="lazy"
+            />
+            {species.distribution_map_caption && (
+              <figcaption>{species.distribution_map_caption}</figcaption>
+            )}
+          </figure>
+        )}
+
+        {species.identification_features && (
+          <Section title="Identificação">{species.identification_features}</Section>
+        )}
+        {species.habitat && <Section title="Habitat">{species.habitat}</Section>}
+
+        <div className="grid-2 mb-lg">
           <div className="card stat-card">
             <div className="stat-number">{data?.recordCount ?? 0}</div>
             <div className="stat-label">REGISTROS</div>
           </div>
           <div className="card stat-card">
-            <div className="stat-number">{muns.length}</div>
+            <div className="stat-number">{municipios.length}</div>
             <div className="stat-label">MUNICÍPIOS</div>
           </div>
         </div>
-        {species.description && <S t="Sobre">{species.description}</S>}
-        {species.identification_features && (
-          <S t="Identificação">{species.identification_features}</S>
+        {municipios.length > 0 && (
+          <Section title="Municípios com registro">{municipios.join(', ')}</Section>
         )}
-        {species.habitat && <S t="Habitat">{species.habitat}</S>}
-        {species.occurrence_regions?.length > 0 && (
-          <S t="Regiões na Paraíba">{species.occurrence_regions.join(', ')}</S>
-        )}
-        {species.distribution_map_url && (
-          <S t="Mapa de ocorrência">
-            <figure className="figure">
-              <img
-                src={species.distribution_map_url}
-                alt={`Mapa de ocorrência de ${species.common_name} na Paraíba`}
-                loading="lazy"
-              />
-              <figcaption>
-                Em azul, os municípios da Paraíba onde a espécie já foi registrada (guia técnico).
-              </figcaption>
-            </figure>
-          </S>
-        )}
-        {muns.length > 0 && <S t="Municípios com registro">{muns.join(', ')}</S>}
+
         {species.references_list?.length > 0 && (
-          <S t="Referências">
-            <ul style={{ paddingLeft: '1.1rem', margin: 0 }}>
-              {species.references_list.map((r, i) => (
-                <li key={i} style={{ fontSize: '0.85rem' }}>
-                  {r}
-                </li>
+          <Section title="Referência">
+            <ul className="species-references">
+              {species.references_list.map((reference) => (
+                <li key={reference}>{reference}</li>
               ))}
             </ul>
-          </S>
+          </Section>
         )}
       </div>
-    </div>
-  )
-}
-function S({ t, children }: { t: string; children: React.ReactNode }) {
-  return (
-    <div style={{ marginBottom: '1.1rem' }}>
-      <h3 className="micro-label">{t}</h3>
-      <div style={{ fontSize: '0.92rem' }}>{children}</div>
     </div>
   )
 }

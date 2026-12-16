@@ -856,23 +856,6 @@ textarea.input {
   font-size: 0.92rem;
 }
 
-.step-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem;
-  margin-bottom: 1.2rem;
-}
-.step-card {
-  text-align: center;
-  padding: 0.7rem 0.4rem;
-}
-.step-card p {
-  margin: 0.35rem 0 0;
-  font-size: 0.74rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
 .load-more {
   display: block;
   width: auto;
@@ -1281,4 +1264,68 @@ textarea.input {
 }
 .text-md {
   font-size: 0.95rem;
+}
+
+/* ── Página da espécie e conteúdo do guia ────────────────────────────── */
+.species-hero {
+  position: relative;
+}
+.species-hero-photo {
+  aspect-ratio: 4 / 3;
+  background: var(--cinza-linha);
+  overflow: hidden;
+}
+.photo-caption {
+  margin: 0;
+  padding: 0.4rem 1.1rem 0;
+  font-size: 0.72rem;
+  color: var(--cinza-fraco);
+}
+.back-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--preto);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--cinza-linha);
+  border-radius: 999px;
+}
+.species-scientific {
+  margin-top: -0.4rem;
+  font-style: italic;
+  color: var(--cinza-fraco);
+}
+.species-description {
+  margin: 0 0 1.2rem;
+}
+.species-section {
+  margin-bottom: 1.1rem;
+}
+.species-references {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+}
+.guide-heading-1 {
+  margin: 1.6rem 0 0.4rem;
+  font-size: 1.2rem;
+}
+.guide-heading-2 {
+  margin: 1.2rem 0 0.4rem;
+  font-size: 1.02rem;
+  color: var(--cinza-medio);
+}
+.guide-text {
+  margin: 0 0 0.8rem;
+  font-size: 0.9rem;
+}
+.figure-caption,
+.guide-section .figure-caption {
+  margin: 0.2rem 0 1rem;
+  font-size: 0.75rem;
+  color: var(--cinza-fraco);
 }
