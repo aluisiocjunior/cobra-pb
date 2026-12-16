@@ -5,33 +5,30 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [1.1.0] - 2026-12-16
 
-Catálogo e conteúdo educativo baseados no guia técnico "É uma Cobra Peçonhenta?".
+Catálogo e conteúdo educativo transcritos do guia técnico "É uma Cobra Peçonhenta?".
 
 ### Adicionado
 
-- 13 espécies ao catálogo (jararacas da mata e do jabre, corais M. bonita e M. potyguara,
-  falsas corais, Philodryas, Thamnodynastes e Dryophylax), totalizando as 15 espécies de risco
-  e as 3 falsas corais do guia.
+- 13 espécies ao catálogo, totalizando as 15 espécies de risco e as 3 falsas corais do guia.
 - Fotos locais com crédito do autor e mapa de ocorrência por espécie (`public/species/`).
 - Colunas `species.photo_credit`, `species.distribution_map_url` e `species_photos.credit`.
-- Desenhos do guia na página "Como identificar uma cobra?" (`public/identificacao/`).
+- Desenhos e comparações do guia em "Como identificar uma cobra?" (`public/identificacao/`).
 - Migração `supabase/migrations/20261216_guia_serpentes_paraiba.sql`, com backup do catálogo
   anterior em `species_backup_20261216`.
 
 ### Alterado
 
-- Catálogo restrito às espécies do guia, com nomes populares e textos conforme o documento.
-  `Lachesis muta` passou a `Lachesis rhombeata`; `Crotalus durissus cascavella`, a
-  `Crotalus durissus`; `Bothrops erythromelas` agora é "Jararaca-da-seca".
-- "Como identificar uma cobra?" reescrita: fosseta loreal, corais verdadeiras x falsas,
-  Dipsadidae, caudas.
-- "O que fazer" e "Primeiros socorros": equipamentos de proteção, serpente em área residencial,
-  repouso da vítima e atendimento em hospital de referência.
+- Textos de espécies, "Como identificar", "O que fazer" e "Primeiros socorros" seguem o texto do
+  guia (apenas erros de digitação corrigidos). Nomes populares conforme o documento.
+- `Lachesis muta` passou a `Lachesis rhombeata`; `Crotalus durissus cascavella`, a
+  `Crotalus durissus`.
+- Primeiros socorros: removidos sintomas, "fotografar à distância", "não cortar" e "não sugar",
+  que não constam no guia; a tabela `first_aid_info` deixou de ser exibida.
+- Seis espécies fora do guia (jiboia, muçurana, falsa-coral _E. aesculapii_, cobra-d'água,
+  cobra-cipó _O. aeneus_, caninana) foram desativadas; reativáveis no admin.
 
 ### Pendências
 
-- Seis espécies do catálogo anterior (jiboia, muçurana, falsa-coral E. aesculapii, cobra-d'água,
-  cobra-cipó O. aeneus, caninana) foram desativadas por não constarem no guia; reativáveis no admin.
 - Campos de crédito e mapa ainda não editáveis no painel admin.
 
 ## [1.0.0] - 2026-12-15

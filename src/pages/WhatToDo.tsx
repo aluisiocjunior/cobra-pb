@@ -3,31 +3,9 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import type { PageContent } from '../lib/types'
 
-const DEFAULT_CONTENT = `Siga estas orientações para evitar acidentes e proteger tanto você quanto o animal.
+const DEFAULT_CONTENT = `Algumas precauções simples podem evitar acidentes ofídicos. Recomenda-se nunca se aproximar de uma serpente, mesmo que esta esteja calma e inerte. A distância é sempre o melhor cuidado. No caso de trabalhos em ambientes onde pode haver serpentes, é de grande importância o uso de botas de cano alto ou perneiras, assim como luvas de couro. Estes equipamentos protegem os pés, pernas e mãos, que geralmente são os locais que mais sofrem picadas.
 
-Mantenha distância
-Afaste-se com calma. A maioria dos acidentes acontece quando a pessoa se aproxima ou tenta manusear o animal.
-
-Não toque
-Mesmo cobras não peçonhentas podem morder em defesa. Nunca tente pegar ou empurrar o animal.
-
-Não tente capturar
-Captura deve ser feita apenas por órgãos especializados, nunca por conta própria.
-
-Não provoque
-Não jogue objetos, não faça barulho para espantar e não bloqueie a fuga do animal.
-
-Não tente matar
-Serpentes têm papel ecológico importante e são protegidas por lei. Afastar-se é sempre a opção mais segura.
-
-Não se aproxime para fotografar
-Fotografe somente de uma distância segura, sem se aproximar do animal para conseguir uma foto melhor.
-
-Registre somente se for seguro
-Use o app para registrar o avistamento apenas quando isso não colocar você em risco.
-
-Acione os órgãos responsáveis
-Em áreas urbanas ou quando houver risco, contate a Defesa Civil, o Corpo de Bombeiros ou o órgão ambiental local.`
+Em casos que a serpente é encontrada em áreas residenciais, deve-se chamar a polícia ambiental ou o corpo de bombeiros, para que o animal seja resgatado e relocado para uma área adequada. Nunca, em nenhuma hipótese, uma pessoa não treinada deve manusear uma serpente.`
 
 export default function WhatToDo() {
   const [content, setContent] = useState(DEFAULT_CONTENT)
