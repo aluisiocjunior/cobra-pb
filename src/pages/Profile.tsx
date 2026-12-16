@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { LogOut, Trash2, ShieldCheck, Pencil, Eye, Bell, BellOff, Share } from 'lucide-react'
 import { supabase } from '../lib/supabase'
+import { useFetch } from '../lib/useFetch'
 import { useAuth } from '../context/useAuth'
 import { STATUS_LABELS, type SightingStatus } from '../lib/types'
 import { getPushStatus, subscribeToPush, unsubscribeFromPush, type PushStatus } from '../lib/push'
@@ -32,19 +33,38 @@ interface MS {
   confirmed: { common_name: string } | null
   photo?: string | null
 }
+async function fetchMySightings(userId: string): Promise<MS[]> {
+  const { data } = await supabase
+    .from('sightings')
+    .select(
+      'id,status,municipio,observation_date,created_at,suggested:species!sightings_species_id_fkey(common_name),confirmed:species!sightings_confirmed_species_id_fkey(common_name),sighting_photos(url,is_primary,order_index)',
+    )
+    .eq('user_id', userId)
+    .is('deleted_at', null)
+    .order('created_at', { ascending: false })
+  const rows =
+    (data as unknown as (MS & {
+      sighting_photos: { url: string; is_primary: boolean; order_index: number }[]
+    })[]) ?? []
+  return rows.map((r) => {
+    const photos = [...(r.sighting_photos ?? [])].sort(
+      (a, b) => (b.is_primary ? 1 : 0) - (a.is_primary ? 1 : 0) || a.order_index - b.order_index,
+    )
+    return { ...r, photo: photos[0]?.url ?? null }
+  })
+}
+
 export default function Profile() {
   const { profile, session, signOut, refreshProfile, isModeratorOrAdmin } = useAuth()
   const [params, setParams] = useSearchParams()
   const tab = params.get('tab') === 'meus-registros' ? 'meus-registros' : 'perfil'
-  const [phone, setPhone] = useState('')
-  const [city, setCity] = useState('')
-  const [state, setState] = useState('PB')
-  const [notifyEnabled, setNotifyEnabled] = useState(true)
-  const [phonePublic, setPhonePublic] = useState(false)
+  const [phone, setPhone] = useState(profile?.phone ?? '')
+  const [city, setCity] = useState(profile?.city ?? '')
+  const [state, setState] = useState(profile?.state ?? 'PB')
+  const [notifyEnabled, setNotifyEnabled] = useState(profile?.notify_enabled ?? true)
+  const [phonePublic, setPhonePublic] = useState(profile?.phone_public ?? false)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
-  const [sightings, setSightings] = useState<MS[]>([])
-  const [ls, setLs] = useState(true)
   const [pushStatus, setPushStatus] = useState<PushStatus>('not-subscribed')
   const [pushBusy, setPushBusy] = useState(false)
   const [pushError, setPushError] = useState<string | null>(null)
@@ -79,42 +99,13 @@ export default function Profile() {
     setTestSent('ok')
     setTestMsg(`Enviada para ${data.delivered} dispositivo(s).`)
   }
-  useEffect(() => {
-    if (profile) {
-      setPhone(profile.phone ?? '')
-      setCity(profile.city ?? '')
-      setState(profile.state ?? 'PB')
-      setNotifyEnabled(profile.notify_enabled)
-      setPhonePublic(profile.phone_public)
-    }
-  }, [profile])
-  useEffect(() => {
-    if (tab !== 'meus-registros' || !session) return
-    setLs(true)
-    supabase
-      .from('sightings')
-      .select(
-        'id,status,municipio,observation_date,created_at,suggested:species!sightings_species_id_fkey(common_name),confirmed:species!sightings_confirmed_species_id_fkey(common_name),sighting_photos(url,is_primary,order_index)',
-      )
-      .eq('user_id', session.user.id)
-      .is('deleted_at', null)
-      .order('created_at', { ascending: false })
-      .then(({ data }) => {
-        const rows = (
-          (data as unknown as (MS & {
-            sighting_photos: { url: string; is_primary: boolean; order_index: number }[]
-          })[]) ?? []
-        ).map((r) => {
-          const ps = [...(r.sighting_photos ?? [])].sort(
-            (a, b) =>
-              (b.is_primary ? 1 : 0) - (a.is_primary ? 1 : 0) || a.order_index - b.order_index,
-          )
-          return { ...r, photo: ps[0]?.url ?? null }
-        })
-        setSightings(rows)
-        setLs(false)
-      })
-  }, [tab, session])
+  const mine = useFetch(
+    () =>
+      tab === 'meus-registros' && session ? fetchMySightings(session.user.id) : Promise.resolve([]),
+    `mine:${tab}:${session?.user.id}`,
+  )
+  const sightings = mine.data ?? []
+  const ls = mine.loading
   async function saveProfile(e: React.FormEvent) {
     e.preventDefault()
     if (!profile) return
@@ -131,7 +122,7 @@ export default function Profile() {
   async function del(id: string) {
     if (!window.confirm('Excluir este registro?')) return
     await supabase.from('sightings').delete().eq('id', id)
-    setSightings((s) => s.filter((x) => x.id !== id))
+    mine.setData((list) => (list ?? []).filter((x) => x.id !== id))
   }
   return (
     <div>

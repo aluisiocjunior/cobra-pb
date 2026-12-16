@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
-import type { SightingPublic } from './types'
+import type { SightingSummary } from './queries'
 
 export type ClassFilter = '' | 'peconhenta' | 'nao_peconhenta' | 'aguardando'
 
 /* Filtros de registros reaproveitados entre Home e Explorar (aba Registros).
    As opções de cada filtro só trazem valores que de fato existem em `list`,
    nunca o catálogo inteiro — evita opção sem resultado nenhum. */
-export function useSightingFilters(list: SightingPublic[]) {
+export function useSightingFilters(list: SightingSummary[]) {
   const [fSpecies, setFSpecies] = useState('')
   const [fClass, setFClass] = useState<ClassFilter>('')
   const [fMunicipio, setFMunicipio] = useState('')

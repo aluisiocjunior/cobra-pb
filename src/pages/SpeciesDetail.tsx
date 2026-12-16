@@ -1,37 +1,38 @@
-import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
-import type { Species, SpeciesPhoto, SightingPublic } from '../lib/types'
+import type { Species, SpeciesPhoto } from '../lib/types'
+import { useFetch } from '../lib/useFetch'
 import SpeciesStamp from '../components/SpeciesStamp'
+interface SpeciesPage {
+  species: Species | null
+  photos: SpeciesPhoto[]
+  municipios: string[]
+  recordCount: number
+}
+
+async function fetchSpeciesPage(id: string): Promise<SpeciesPage> {
+  const [species, photos, records] = await Promise.all([
+    supabase.from('species').select('*').eq('id', id).maybeSingle(),
+    supabase.from('species_photos').select('*').eq('species_id', id).order('order_index'),
+    supabase.from('sightings_public').select('municipio').eq('confirmed_species_id', id),
+  ])
+  const rows = records.data ?? []
+  return {
+    species: species.data as Species | null,
+    photos: (photos.data as SpeciesPhoto[]) ?? [],
+    municipios: [...new Set(rows.map((r) => r.municipio).filter((m): m is string => !!m))],
+    recordCount: rows.length,
+  }
+}
+
 export default function SpeciesDetail() {
-  const { id } = useParams()
-  const [species, setSpecies] = useState<Species | null>(null)
-  const [photos, setPhotos] = useState<SpeciesPhoto[]>([])
-  const [sightings, setSightings] = useState<SightingPublic[]>([])
-  const [loading, setLoading] = useState(true)
-  useEffect(() => {
-    if (!id) return
-    let mounted = true
-    async function load() {
-      const [sr, pr, sgr] = await Promise.all([
-        supabase.from('species').select('*').eq('id', id).maybeSingle(),
-        supabase.from('species_photos').select('*').eq('species_id', id).order('order_index'),
-        supabase.from('sightings_public').select('*').eq('confirmed_species_id', id),
-      ])
-      if (!mounted) return
-      setSpecies(sr.data as Species | null)
-      setPhotos((pr.data as SpeciesPhoto[]) ?? [])
-      setSightings((sgr.data as SightingPublic[]) ?? [])
-      setLoading(false)
-    }
-    load()
-    return () => {
-      mounted = false
-    }
-  }, [id])
+  const { id = '' } = useParams()
+  const { data, loading } = useFetch(() => fetchSpeciesPage(id), id)
+  const species = data?.species ?? null
+  const photos = data?.photos ?? []
+  const muns = data?.municipios ?? []
   if (loading) return <p className="center-note">Carregando…</p>
   if (!species) return <p className="center-note">Espécie não encontrada.</p>
-  const muns = [...new Set(sightings.map((s) => s.municipio).filter(Boolean))] as string[]
   const backStyle: React.CSSProperties = {
     position: 'absolute',
     top: 12,
@@ -89,7 +90,7 @@ export default function SpeciesDetail() {
         >
           <div className="card" style={{ textAlign: 'center', padding: '0.8rem' }}>
             <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--vermelho)' }}>
-              {sightings.length}
+              {data?.recordCount ?? 0}
             </div>
             <div style={{ fontSize: '0.7rem', color: 'var(--cinza-fraco)', fontWeight: 600 }}>
               REGISTROS

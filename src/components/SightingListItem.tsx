@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 import SpeciesStamp from './SpeciesStamp'
-import type { SightingPublic } from '../lib/types'
+import type { SightingSummary } from '../lib/queries'
 import { formatSightingDateTime } from '../lib/format'
 
 interface Props {
-  sighting: SightingPublic
+  sighting: SightingSummary
   showTime?: boolean
 }
 

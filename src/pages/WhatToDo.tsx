@@ -1,26 +1,12 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { supabase } from '../lib/supabase'
-import type { PageContent } from '../lib/types'
+import { usePageContent } from '../lib/queries'
 
 const DEFAULT_CONTENT = `Algumas precauções simples podem evitar acidentes ofídicos. Recomenda-se nunca se aproximar de uma serpente, mesmo que esta esteja calma e inerte. A distância é sempre o melhor cuidado. No caso de trabalhos em ambientes onde pode haver serpentes, é de grande importância o uso de botas de cano alto ou perneiras, assim como luvas de couro. Estes equipamentos protegem os pés, pernas e mãos, que geralmente são os locais que mais sofrem picadas.
 
 Em casos que a serpente é encontrada em áreas residenciais, deve-se chamar a polícia ambiental ou o corpo de bombeiros, para que o animal seja resgatado e relocado para uma área adequada. Nunca, em nenhuma hipótese, uma pessoa não treinada deve manusear uma serpente.`
 
 export default function WhatToDo() {
-  const [content, setContent] = useState(DEFAULT_CONTENT)
-
-  useEffect(() => {
-    supabase
-      .from('page_content')
-      .select('content')
-      .eq('key', 'o_que_fazer')
-      .maybeSingle()
-      .then(({ data }) => {
-        const c = (data as PageContent | null)?.content
-        if (c && c.trim()) setContent(c)
-      })
-  }, [])
+  const content = usePageContent('o_que_fazer', DEFAULT_CONTENT)
 
   return (
     <div className="page">

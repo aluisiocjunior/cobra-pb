@@ -5,8 +5,9 @@ import 'leaflet.markercluster'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
 import { Filter, X } from 'lucide-react'
-import { supabase } from '../lib/supabase'
-import type { SightingPublic, Species } from '../lib/types'
+import { fetchMapSightings, fetchMunicipioNames, fetchSpeciesOptions } from '../lib/queries'
+import { useFetch } from '../lib/useFetch'
+import type { SightingMapPoint } from '../lib/queries'
 
 const PB: [number, number] = [-7.12, -36.72]
 
@@ -20,7 +21,7 @@ function pin(v: boolean | null | undefined, c: boolean) {
   })
 }
 
-function ClusterLayer({ sightings }: { sightings: SightingPublic[] }) {
+function ClusterLayer({ sightings }: { sightings: SightingMapPoint[] }) {
   const map = useMap()
   useEffect(() => {
     const group = (L as unknown as { markerClusterGroup: () => L.LayerGroup }).markerClusterGroup()
@@ -69,10 +70,11 @@ const VEG_TYPES = [
 ]
 
 export default function MapPage() {
-  const [sightings, setSightings] = useState<SightingPublic[]>([])
-  const [species, setSpecies] = useState<Species[]>([])
-  const [municipios, setMunicipios] = useState<string[]>([])
-  const [loading, setLoading] = useState(true)
+  const points = useFetch(fetchMapSightings, 'map')
+  const { data: species = [] } = useFetch(fetchSpeciesOptions, 'species-options')
+  const { data: municipios = [] } = useFetch(fetchMunicipioNames, 'municipios')
+  const sightings = useMemo(() => points.data ?? [], [points.data])
+  const loading = points.loading
   const [showFilters, setShowFilters] = useState(false)
   const [fSpecies, setFSpecies] = useState('')
   const [fClass, setFClass] = useState<'' | 'peconhenta' | 'nao_peconhenta' | 'aguardando'>('')
@@ -81,28 +83,6 @@ export default function MapPage() {
   const [fSeason, setFSeason] = useState('')
   const [fFrom, setFFrom] = useState('')
   const [fTo, setFTo] = useState('')
-
-  useEffect(() => {
-    supabase
-      .from('sightings_public')
-      .select('*')
-      .not('latitude', 'is', null)
-      .then(({ data }) => {
-        setSightings((data as SightingPublic[]) ?? [])
-        setLoading(false)
-      })
-    supabase
-      .from('species')
-      .select('*')
-      .eq('active', true)
-      .order('common_name')
-      .then(({ data }) => setSpecies((data as Species[]) ?? []))
-    supabase
-      .from('municipios_pb')
-      .select('nome')
-      .order('nome')
-      .then(({ data }) => setMunicipios((data ?? []).map((m: { nome: string }) => m.nome)))
-  }, [])
 
   const filtered = useMemo(
     () =>

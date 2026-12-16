@@ -11,7 +11,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function loadProfile(userId: string) {
     const { data } = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle()
-    setProfile(data as Profile | null)
+    const loaded = data as Profile | null
+    if (loaded && !loaded.active) {
+      await supabase.auth.signOut()
+      return
+    }
+    setProfile(loaded)
   }
 
   useEffect(() => {

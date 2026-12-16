@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Plus, Pencil, X, Check, EyeOff, Eye, Upload, Loader2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
+import { useFetch } from '../lib/useFetch'
 import { useAuth } from '../context/useAuth'
 import type { Species } from '../lib/types'
 
@@ -36,25 +37,21 @@ const EMPTY_FORM: FormState = {
   active: true,
 }
 
+async function fetchAllSpecies(): Promise<Species[]> {
+  const { data } = await supabase.from('species').select('*').order('common_name')
+  return (data as Species[]) ?? []
+}
+
 export default function SpeciesManagement() {
   const { isAdmin } = useAuth()
-  const [species, setSpecies] = useState<Species[]>([])
-  const [loading, setLoading] = useState(true)
   const [editing, setEditing] = useState<FormState | null>(null)
   const [saving, setSaving] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
 
-  async function load() {
-    setLoading(true)
-    const { data } = await supabase.from('species').select('*').order('common_name')
-    setSpecies((data as Species[]) ?? [])
-    setLoading(false)
-  }
-  useEffect(() => {
-    if (isAdmin) load()
-  }, [isAdmin])
+  const { data, loading, reload: load } = useFetch(fetchAllSpecies, 'species-admin')
+  const species = data ?? []
 
   function openNew() {
     setEditing({ ...EMPTY_FORM })

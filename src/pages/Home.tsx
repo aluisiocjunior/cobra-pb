@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ShieldAlert, MapPinned, BookOpen, ChevronRight, Compass, Filter } from 'lucide-react'
-import { supabase } from '../lib/supabase'
+import { fetchRecentSightings, fetchStats } from '../lib/queries'
+import { useFetch } from '../lib/useFetch'
 import { useAuth } from '../context/useAuth'
-import type { SightingPublic, Stats } from '../lib/types'
 import { useSightingFilters } from '../lib/useSightingFilters'
 import SpeciesStamp from '../components/SpeciesStamp'
 import InstallBanner from '../components/InstallBanner'
@@ -11,35 +11,20 @@ import SightingFilterPanel from '../components/SightingFilterPanel'
 import SightingListItem from '../components/SightingListItem'
 import { formatSightingDateTime } from '../lib/format'
 
-const HERO_COVER = '/images/hero-cover.png'
+const HERO_COVER = '/images/hero-cover.webp'
 
 export default function Home() {
   const { isAuthenticated, loading: authLoading } = useAuth()
-  const [recent, setRecent] = useState<SightingPublic[]>([])
-  const [stats, setStats] = useState<Stats | null>(null)
-  const [loading, setLoading] = useState(true)
   const [showFilters, setShowFilters] = useState(false)
-  useEffect(() => {
-    if (!isAuthenticated) {
-      setLoading(false)
-      return
-    }
-    let mounted = true
-    async function load() {
-      const [rr, str] = await Promise.all([
-        supabase.from('sightings_public').select('*').order('created_at', { ascending: false }),
-        supabase.from('stats').select('*').maybeSingle(),
-      ])
-      if (!mounted) return
-      setRecent((rr.data as SightingPublic[]) ?? [])
-      setStats((str.data as Stats) ?? null)
-      setLoading(false)
-    }
-    load()
-    return () => {
-      mounted = false
-    }
-  }, [isAuthenticated])
+  const { data: recent = [], loading: recentLoading } = useFetch(
+    () => (isAuthenticated ? fetchRecentSightings() : Promise.resolve([])),
+    `recent:${isAuthenticated}`,
+  )
+  const { data: stats = null } = useFetch(
+    () => (isAuthenticated ? fetchStats() : Promise.resolve(null)),
+    `stats:${isAuthenticated}`,
+  )
+  const loading = isAuthenticated && recentLoading
 
   const f = useSightingFilters(recent)
 
@@ -54,7 +39,9 @@ export default function Home() {
             src={HERO_COVER}
             alt="É uma cobra venenosa? Saiba identificar cobras peçonhentas e opções de primeiros socorros."
             className="hero-cover-img"
-            loading="eager"
+            width={972}
+            height={1742}
+            fetchPriority="high"
           />
           <Link to="/entrar" className="hero-cover-cta" aria-label="Entrar" />
         </div>

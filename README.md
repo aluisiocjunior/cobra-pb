@@ -41,8 +41,8 @@ Requer Node 20 ou superior.
 src/
   components/     Componentes reutilizáveis (NavBar, PhotoUploader, SpeciesStamp…)
   context/        Autenticação: auth-context.ts, AuthContext.tsx (provider), useAuth.ts
-  lib/            Cliente Supabase, tipos de domínio, formatação, push, compressão de imagem
-  pages/          Uma rota por arquivo; pages/admin/ reúne módulos carregados sob demanda
+  lib/            Cliente Supabase, consultas (queries.ts), useFetch, tipos, formatação, push
+  pages/          Uma rota por arquivo; pages/admin/ tem um módulo por aba do painel
   sw.ts           Service worker (cache offline e push)
 middleware.ts     Edge Middleware: meta tags Open Graph para bots em /registro/:id
 supabase/
@@ -56,6 +56,8 @@ supabase/
   `revisao_especialista` → `aprovado` | `rejeitado`.
 - **Identificação:** a espécie _sugerida_ pelo usuário é separada da espécie _confirmada_ por
   moderador/especialista. A classificação (peçonhenta ou não) vem sempre da espécie confirmada.
+- **Acesso:** `/admin` exige moderador ou administrador e `/admin/especies` exige administrador. A
+  proteção real está nas políticas RLS; a rota apenas esconde a área de quem não tem permissão.
 - **Privacidade:** coordenadas exatas ficam protegidas; o mapa público usa a localização aproximada
   (visão `sightings_public`). Telefone só é exibido a usuários autenticados e com autorização.
 

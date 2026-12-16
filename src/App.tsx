@@ -12,6 +12,7 @@ import HowToIdentify from './pages/HowToIdentify'
 import FirstAid from './pages/FirstAid'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import NotFound from './pages/NotFound'
 const SpeciesDetail = lazy(() => import('./pages/SpeciesDetail'))
 const RegisterSighting = lazy(() => import('./pages/RegisterSighting'))
 const Profile = lazy(() => import('./pages/Profile'))
@@ -129,7 +130,7 @@ export default function App() {
             <Route
               path="/admin"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requires="staff">
                   <Admin />
                 </ProtectedRoute>
               }
@@ -137,13 +138,13 @@ export default function App() {
             <Route
               path="/admin/especies"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requires="admin">
                   <SpeciesManagement />
                 </ProtectedRoute>
               }
             />
             <Route path="/privacidade" element={<PrivacyPolicy />} />
-            <Route path="*" element={<p className="center-note">Página não encontrada.</p>} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>

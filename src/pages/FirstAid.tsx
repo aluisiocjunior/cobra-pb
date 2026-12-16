@@ -1,8 +1,6 @@
-import { useEffect, useState } from 'react'
 import { Phone } from 'lucide-react'
 import type { ComponentType } from 'react'
-import { supabase } from '../lib/supabase'
-import type { PageContent } from '../lib/types'
+import { usePageContent } from '../lib/queries'
 import {
   IconAfasteSe,
   IconAtendimentoMedico,
@@ -46,19 +44,7 @@ function StepGrid({ steps }: { steps: Step[] }) {
 }
 
 export default function FirstAid() {
-  const [content, setContent] = useState(DEFAULT_CONTENT)
-
-  useEffect(() => {
-    supabase
-      .from('page_content')
-      .select('content')
-      .eq('key', 'primeiros_socorros')
-      .maybeSingle()
-      .then(({ data }) => {
-        const text = (data as PageContent | null)?.content
-        if (text && text.trim()) setContent(text)
-      })
-  }, [])
+  const content = usePageContent('primeiros_socorros', DEFAULT_CONTENT)
 
   return (
     <div className="page">

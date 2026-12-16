@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { speciesThumb } from '../lib/images'
+import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Search, MapPinned, Filter } from 'lucide-react'
-import { supabase } from '../lib/supabase'
-import type { Species, SightingPublic } from '../lib/types'
+import { fetchCatalog, fetchRecentSightings } from '../lib/queries'
+import { useFetch } from '../lib/useFetch'
 import { useSightingFilters } from '../lib/useSightingFilters'
 import SpeciesStamp from '../components/SpeciesStamp'
 import SightingFilterPanel from '../components/SightingFilterPanel'
@@ -12,38 +13,14 @@ export default function Explore() {
   const [params, setParams] = useSearchParams()
   const tab = params.get('tab') === 'registros' ? 'registros' : 'catalogo'
 
-  const [species, setSpecies] = useState<Species[]>([])
-  const [sightings, setSightings] = useState<SightingPublic[]>([])
-  const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
   const [showFilters, setShowFilters] = useState(false)
 
-  useEffect(() => {
-    let mounted = true
-    setLoading(true)
-    async function load() {
-      if (tab === 'catalogo') {
-        const { data } = await supabase
-          .from('species')
-          .select('*')
-          .eq('active', true)
-          .overlaps('occurrence_regions', ['Paraíba', 'Caatinga'])
-          .order('common_name')
-        if (mounted) setSpecies((data as Species[]) ?? [])
-      } else {
-        const { data } = await supabase
-          .from('sightings_public')
-          .select('*')
-          .order('created_at', { ascending: false })
-        if (mounted) setSightings((data as SightingPublic[]) ?? [])
-      }
-      if (mounted) setLoading(false)
-    }
-    load()
-    return () => {
-      mounted = false
-    }
-  }, [tab])
+  const catalog = useFetch(fetchCatalog, 'catalog')
+  const records = useFetch(fetchRecentSightings, 'records')
+  const species = useMemo(() => catalog.data ?? [], [catalog.data])
+  const sightings = useMemo(() => records.data ?? [], [records.data])
+  const loading = tab === 'catalogo' ? catalog.loading : records.loading
 
   const filteredSpecies = useMemo(
     () =>
@@ -120,7 +97,14 @@ export default function Explore() {
           {filteredSpecies.map((s) => (
             <Link to={`/explorar/especie/${s.id}`} className="species-card" key={s.id}>
               <div className="thumb">
-                {s.image_url && <img src={s.image_url} alt={s.common_name} />}
+                {s.image_url && (
+                  <img
+                    src={speciesThumb(s.image_url) ?? undefined}
+                    alt={s.common_name}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
               </div>
               <div className="body">
                 <div className="common">{s.common_name}</div>

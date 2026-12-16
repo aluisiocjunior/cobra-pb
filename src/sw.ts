@@ -27,15 +27,24 @@ registerRoute(
   }),
 )
 
-// Fotos de espécies e avistamentos (Supabase Storage + Wikimedia): cache
-// duradouro, já que fotos publicadas raramente mudam.
+// Fotos de espécies, mapas e desenhos do guia (servidos pelo próprio app) e fotos de
+// avistamentos (Supabase Storage): cache duradouro, pois raramente mudam.
 registerRoute(
   ({ url, request }) =>
     request.destination === 'image' &&
-    (url.hostname.endsWith('.supabase.co') || url.hostname.includes('wikimedia.org')),
+    (url.origin === self.location.origin || url.hostname.endsWith('.supabase.co')),
   new CacheFirst({
     cacheName: 'image-cache',
     plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 30 })],
+  }),
+)
+
+// Fontes do próprio app: não mudam entre versões (o nome do arquivo carrega o hash).
+registerRoute(
+  ({ request, url }) => request.destination === 'font' && url.origin === self.location.origin,
+  new CacheFirst({
+    cacheName: 'font-cache',
+    plugins: [new ExpirationPlugin({ maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 })],
   }),
 )
 
