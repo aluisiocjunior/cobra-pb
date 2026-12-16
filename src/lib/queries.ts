@@ -2,6 +2,9 @@ import { supabase } from './supabase'
 import { useFetch } from './useFetch'
 import type { SightingPublic, Species, Stats } from './types'
 
+/** Espécies só entram no catálogo público se ocorrem na Paraíba. */
+const CATALOG_REGIONS = ['Paraíba', 'Caatinga']
+
 /** Colunas mínimas para listas de registros (evita trazer notas, clima e demais campos). */
 const SIGHTING_SUMMARY_COLUMNS =
   'id,municipio,localidade,observation_date,observation_time,primary_photo_url,species_display_name,' +
@@ -54,14 +57,12 @@ export type SpeciesCard = Pick<
   'id' | 'common_name' | 'scientific_name' | 'venomous' | 'image_url'
 >
 
-const LIST_LIMIT = 100
-
-export async function fetchRecentSightings(): Promise<SightingSummary[]> {
+export async function fetchRecentSightings(limit: number): Promise<SightingSummary[]> {
   const { data } = await supabase
     .from('sightings_public')
     .select(SIGHTING_SUMMARY_COLUMNS)
     .order('created_at', { ascending: false })
-    .limit(LIST_LIMIT)
+    .limit(limit)
   return (data as unknown as SightingSummary[]) ?? []
 }
 
@@ -83,6 +84,7 @@ export async function fetchCatalog(): Promise<SpeciesCard[]> {
     .from('species')
     .select('id,common_name,scientific_name,venomous,image_url')
     .eq('active', true)
+    .overlaps('occurrence_regions', CATALOG_REGIONS)
     .order('common_name')
   return data ?? []
 }
@@ -108,6 +110,7 @@ export async function fetchSpeciesOptions(): Promise<SpeciesOption[]> {
     .from('species')
     .select('id,common_name,scientific_name,venomous')
     .eq('active', true)
+    .overlaps('occurrence_regions', CATALOG_REGIONS)
     .order('common_name')
   return data ?? []
 }

@@ -26,7 +26,7 @@ export default function SightingCard({ it, footer }: { it: Item; footer: React.R
           gap: '0.6rem',
         }}
       >
-        <strong style={{ fontSize: '0.95rem' }}>
+        <strong className="text-md">
           {it.dont_know_species
             ? it.reported_name || 'Não identificada'
             : it.suggested?.common_name}
@@ -45,7 +45,7 @@ export default function SightingCard({ it, footer }: { it: Item; footer: React.R
 
       <div style={{ fontSize: '0.82rem', marginBottom: '0.6rem' }}>
         <div>
-          <span style={{ color: 'var(--cinza-fraco)' }}>Espécie sugerida: </span>
+          <span className="text-faint">Espécie sugerida: </span>
           <strong>
             {it.dont_know_species
               ? 'não informada'
@@ -54,7 +54,7 @@ export default function SightingCard({ it, footer }: { it: Item; footer: React.R
         </div>
         {it.confirmed && (
           <div>
-            <span style={{ color: 'var(--cinza-fraco)' }}>Espécie confirmada: </span>
+            <span className="text-faint">Espécie confirmada: </span>
             <strong style={{ color: 'var(--verde-seguro)' }}>
               {it.confirmed.common_name} ({it.confirmed.scientific_name})
             </strong>
@@ -62,30 +62,14 @@ export default function SightingCard({ it, footer }: { it: Item; footer: React.R
         )}
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          fontSize: '0.82rem',
-          marginBottom: '0.3rem',
-        }}
-      >
+      <div className="meta-line">
         <UserIcon size={13} color="var(--cinza-fraco)" />
         <span>
           <strong>{it.author?.full_name ?? '—'}</strong>
           {it.author?.phone && ` · ${it.author.phone}`}
         </span>
       </div>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          fontSize: '0.82rem',
-          marginBottom: '0.3rem',
-        }}
-      >
+      <div className="meta-line">
         <Clock size={13} color="var(--cinza-fraco)" />
         <span>
           {it.observation_date ? new Date(it.observation_date).toLocaleDateString('pt-BR') : '—'}
@@ -136,25 +120,20 @@ export default function SightingCard({ it, footer }: { it: Item; footer: React.R
           {it.animal_condition && (
             <>
               Condição:{' '}
-              <strong style={{ color: 'var(--cinza-medio)' }}>
-                {ANIMAL_CONDITION_LABELS[it.animal_condition]}
-              </strong>
+              <strong className="text-muted">{ANIMAL_CONDITION_LABELS[it.animal_condition]}</strong>
             </>
           )}
           {it.animal_condition && it.behavior && ' · '}
           {it.behavior && (
             <>
-              Comportamento:{' '}
-              <strong style={{ color: 'var(--cinza-medio)' }}>
-                {BEHAVIOR_LABELS[it.behavior]}
-              </strong>
+              Comportamento: <strong className="text-muted">{BEHAVIOR_LABELS[it.behavior]}</strong>
             </>
           )}
         </div>
       )}
 
       {photos.length > 0 && (
-        <div style={{ marginBottom: '0.6rem' }}>
+        <div className="mb-sm">
           <div
             style={{
               display: 'flex',
@@ -171,28 +150,9 @@ export default function SightingCard({ it, footer }: { it: Item; footer: React.R
             {photos.map((p) => (
               <a href={p.url} target="_blank" rel="noreferrer" key={p.id} style={{ flexShrink: 0 }}>
                 {p.media_type === 'video' ? (
-                  <video
-                    src={p.url}
-                    style={{
-                      width: 64,
-                      height: 64,
-                      borderRadius: 8,
-                      objectFit: 'cover',
-                      background: 'var(--fundo)',
-                    }}
-                  />
+                  <video src={p.url} className="thumb-64" />
                 ) : (
-                  <img
-                    src={p.url}
-                    alt=""
-                    style={{
-                      width: 64,
-                      height: 64,
-                      borderRadius: 8,
-                      objectFit: 'cover',
-                      background: 'var(--fundo)',
-                    }}
-                  />
+                  <img src={p.url} alt="" className="thumb-64" />
                 )}
               </a>
             ))}

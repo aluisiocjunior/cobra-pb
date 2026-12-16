@@ -8,7 +8,16 @@
  * e recomprimimos como JPEG de qualidade 80%, o que costuma cortar o tamanho
  * do arquivo em 80-95% com perda visual mínima em uma tela de celular.
  */
-export async function compressImage(file: File, maxDimension = 1600, quality = 0.8): Promise<File> {
+interface CompressOptions {
+  maxDimension?: number
+  quality?: number
+  type?: 'image/jpeg' | 'image/webp'
+}
+
+export async function compressImage(
+  file: File,
+  { maxDimension = 1600, quality = 0.8, type = 'image/jpeg' }: CompressOptions = {},
+): Promise<File> {
   // Só compacta imagens de fato; vídeos e outros anexos passam direto.
   if (!file.type.startsWith('image/')) return file
 
@@ -27,14 +36,13 @@ export async function compressImage(file: File, maxDimension = 1600, quality = 0
   ctx.drawImage(bitmap, 0, 0, width, height)
   bitmap.close()
 
-  const blob: Blob | null = await new Promise((resolve) =>
-    canvas.toBlob(resolve, 'image/jpeg', quality),
-  )
+  const blob: Blob | null = await new Promise((resolve) => canvas.toBlob(resolve, type, quality))
   if (!blob) return file
 
   // Se a compressão não ajudou (ex.: imagem já pequena/compacta), mantém a original.
   if (blob.size >= file.size) return file
 
-  const newName = file.name.replace(/\.[^.]+$/, '') + '.jpg'
-  return new File([blob], newName, { type: 'image/jpeg', lastModified: Date.now() })
+  const extension = type === 'image/webp' ? 'webp' : 'jpg'
+  const newName = file.name.replace(/\.[^.]+$/, '') + '.' + extension
+  return new File([blob], newName, { type, lastModified: Date.now() })
 }

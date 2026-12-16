@@ -3,10 +3,14 @@ import { Link } from 'react-router-dom'
 import { Pencil, Trash2 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { useFetch } from '../../lib/useFetch'
+import { useLoadMore } from '../../lib/useLoadMore'
+import LoadMoreButton from '../../components/LoadMoreButton'
 import { fetchSpeciesOptions } from '../../lib/queries'
 import { fetchReviewItems } from './queries'
 import { useAuth } from '../../context/useAuth'
 import SightingCard from './SightingCard'
+
+const PAGE_SIZE = 20
 
 export default function Approved() {
   const { session, isAdmin } = useAuth()
@@ -14,11 +18,13 @@ export default function Approved() {
   const [cc, setCc] = useState<Record<string, string>>({})
 
   const {
-    data: items = [],
+    items,
     setData,
     loading,
     reload: load,
-  } = useFetch(() => fetchReviewItems('aprovados'), 'aprovados')
+    hasMore,
+    loadMore,
+  } = useLoadMore((limit) => fetchReviewItems('aprovados', limit), PAGE_SIZE, 'aprovados')
   const { data: species = [] } = useFetch(fetchSpeciesOptions, 'species')
 
   async function confSp(id: string) {
@@ -58,7 +64,7 @@ export default function Approved() {
       {!loading && items.length === 0 && (
         <p className="center-note">Nenhum registro aprovado ainda.</p>
       )}
-      <div style={{ display: 'grid', gap: '0.9rem' }}>
+      <div className="stack-lg">
         {items.map((it) => (
           <SightingCard
             key={it.id}
@@ -66,10 +72,9 @@ export default function Approved() {
             footer={
               isAdmin ? (
                 <div>
-                  <div style={{ display: 'flex', gap: '0.4rem' }}>
+                  <div className="row-tight">
                     <select
-                      className="input"
-                      style={{ flex: 1, fontSize: '0.82rem', padding: '0.5rem 0.6rem' }}
+                      className="input select-compact"
                       value={cc[it.id] ?? it.confirmed_species_id ?? ''}
                       onChange={(e) => setCc((c) => ({ ...c, [it.id]: e.target.value }))}
                     >
@@ -85,8 +90,7 @@ export default function Approved() {
                       ))}
                     </select>
                     <button
-                      className="btn btn-secondary btn-sm btn-auto"
-                      style={{ borderRadius: '8px' }}
+                      className="btn btn-secondary btn-sm btn-auto rounded"
                       disabled={
                         !cc[it.id] || cc[it.id] === it.confirmed_species_id || busyId === it.id
                       }
@@ -107,14 +111,12 @@ export default function Approved() {
                   >
                     <Link
                       to={`/registrar/${it.id}`}
-                      className="btn btn-outline btn-sm btn-auto"
-                      style={{ borderRadius: '8px' }}
+                      className="btn btn-outline btn-sm btn-auto rounded"
                     >
                       <Pencil size={14} /> Editar
                     </Link>
                     <button
-                      className="btn btn-danger btn-sm btn-auto"
-                      style={{ borderRadius: '8px' }}
+                      className="btn btn-danger btn-sm btn-auto rounded"
                       disabled={busyId === it.id}
                       onClick={() => del(it.id)}
                     >
@@ -127,6 +129,7 @@ export default function Approved() {
           />
         ))}
       </div>
+      <LoadMoreButton visible={hasMore} loading={loading && items.length > 0} onClick={loadMore} />
     </div>
   )
 }

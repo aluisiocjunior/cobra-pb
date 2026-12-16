@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, X, ExternalLink } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
-import { useFetch } from '../../lib/useFetch'
+import { useLoadMore } from '../../lib/useLoadMore'
+import LoadMoreButton from '../../components/LoadMoreButton'
 import { useAuth } from '../../context/useAuth'
 import type { SightingStatus, Report } from '../../lib/types'
 import { STATUS_LABELS } from '../../lib/types'
@@ -18,7 +19,7 @@ interface ReportRow extends Report {
   } | null
 }
 
-async function fetchReports(): Promise<ReportRow[]> {
+async function fetchReports(limit: number): Promise<ReportRow[]> {
   const { data } = await supabase
     .from('reports')
     .select(
@@ -27,7 +28,7 @@ async function fetchReports(): Promise<ReportRow[]> {
       sighting:sightings!reports_sighting_id_fkey(id,municipio,status,suggested:species!sightings_species_id_fkey(common_name),confirmed:species!sightings_confirmed_species_id_fkey(common_name))`,
     )
     .order('created_at', { ascending: false })
-    .limit(300)
+    .limit(limit)
   return (data as unknown as ReportRow[]) ?? []
 }
 
@@ -36,7 +37,13 @@ export default function Reports() {
   const [busyId, setBusyId] = useState<string | null>(null)
   const [filter, setFilter] = useState<'pendente' | 'resolvido' | 'ignorado' | 'todas'>('pendente')
 
-  const { data: items = [], loading, reload: load } = useFetch(fetchReports, 'reports')
+  const {
+    items,
+    loading,
+    reload: load,
+    hasMore,
+    loadMore,
+  } = useLoadMore(fetchReports, 20, 'reports')
 
   async function resolve(id: string, status: 'resolvido' | 'ignorado') {
     if (!session) return
@@ -86,13 +93,11 @@ export default function Reports() {
                   marginBottom: '0.4rem',
                 }}
               >
-                <strong style={{ fontSize: '0.9rem' }}>
-                  {r.reporter?.full_name ?? 'Usuário removido'}
-                </strong>
+                <strong className="text-base">{r.reporter?.full_name ?? 'Usuário removido'}</strong>
                 <span className="hint">{new Date(r.created_at).toLocaleString('pt-BR')}</span>
               </div>
               <p style={{ margin: '0 0 0.5rem', fontSize: '0.9rem' }}>{r.reason}</p>
-              <p className="hint" style={{ marginBottom: '0.6rem' }}>
+              <p className="hint mb-sm">
                 Registro: {speciesName}
                 {r.sighting?.municipio ? ` · ${r.sighting.municipio}` : ''}
                 {r.sighting?.status
@@ -105,8 +110,7 @@ export default function Reports() {
                 {r.sighting && (
                   <Link
                     to={`/registro/${r.sighting.id}`}
-                    className="btn btn-outline btn-sm btn-auto"
-                    style={{ borderRadius: '8px' }}
+                    className="btn btn-outline btn-sm btn-auto rounded"
                   >
                     <ExternalLink size={13} /> Ver registro
                   </Link>
@@ -114,16 +118,14 @@ export default function Reports() {
                 {r.status === 'pendente' ? (
                   <>
                     <button
-                      className="btn btn-primary btn-sm btn-auto"
-                      style={{ borderRadius: '8px' }}
+                      className="btn btn-primary btn-sm btn-auto rounded"
                       disabled={busyId === r.id}
                       onClick={() => resolve(r.id, 'resolvido')}
                     >
                       <Check size={14} /> Marcar resolvida
                     </button>
                     <button
-                      className="btn btn-outline btn-sm btn-auto"
-                      style={{ borderRadius: '8px' }}
+                      className="btn btn-outline btn-sm btn-auto rounded"
                       disabled={busyId === r.id}
                       onClick={() => resolve(r.id, 'ignorado')}
                     >
@@ -148,6 +150,7 @@ export default function Reports() {
           )
         })}
       </div>
+      <LoadMoreButton visible={hasMore} loading={loading && items.length > 0} onClick={loadMore} />
     </div>
   )
 }

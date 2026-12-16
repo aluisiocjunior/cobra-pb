@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { ShieldAlert, MapPinned, BookOpen, ChevronRight, Compass, Filter } from 'lucide-react'
 import { fetchRecentSightings, fetchStats } from '../lib/queries'
 import { useFetch } from '../lib/useFetch'
+import { useLoadMore } from '../lib/useLoadMore'
+import LoadMoreButton from '../components/LoadMoreButton'
 import { useAuth } from '../context/useAuth'
 import { useSightingFilters } from '../lib/useSightingFilters'
 import SpeciesStamp from '../components/SpeciesStamp'
@@ -12,12 +14,19 @@ import SightingListItem from '../components/SightingListItem'
 import { formatSightingDateTime } from '../lib/format'
 
 const HERO_COVER = '/images/hero-cover.webp'
+const PAGE_SIZE = 30
 
 export default function Home() {
   const { isAuthenticated, loading: authLoading } = useAuth()
   const [showFilters, setShowFilters] = useState(false)
-  const { data: recent = [], loading: recentLoading } = useFetch(
-    () => (isAuthenticated ? fetchRecentSightings() : Promise.resolve([])),
+  const {
+    items: recent,
+    loading: recentLoading,
+    hasMore,
+    loadMore,
+  } = useLoadMore(
+    (limit) => (isAuthenticated ? fetchRecentSightings(limit) : Promise.resolve([])),
+    PAGE_SIZE,
     `recent:${isAuthenticated}`,
   )
   const { data: stats = null } = useFetch(
@@ -151,8 +160,7 @@ export default function Home() {
         <h2>Registros recentes</h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
           <button
-            className="btn btn-outline btn-sm btn-auto"
-            style={{ borderRadius: '8px' }}
+            className="btn btn-outline btn-sm btn-auto rounded"
             onClick={() => setShowFilters((v) => !v)}
           >
             <Filter size={13} /> Filtros{f.activeFilterCount > 0 ? ` (${f.activeFilterCount})` : ''}
@@ -167,7 +175,7 @@ export default function Home() {
           <SightingFilterPanel f={f} onClose={() => setShowFilters(false)} />
         </div>
       )}
-      <div className="sighting-list" style={{ marginBottom: '1rem' }}>
+      <div className="sighting-list mb-md">
         {f.filtered.map((r) => (
           <SightingListItem sighting={r} key={r.id} />
         ))}
@@ -178,6 +186,11 @@ export default function Home() {
               : 'Nenhum registro corresponde aos filtros selecionados.'}
           </p>
         )}
+        <LoadMoreButton
+          visible={hasMore}
+          loading={loading && recent.length > 0}
+          onClick={loadMore}
+        />
       </div>
       <div
         style={{
@@ -187,14 +200,10 @@ export default function Home() {
           padding: '0 1.1rem',
         }}
       >
-        <Link to="/mapa" className="btn btn-secondary" style={{ borderRadius: 'var(--radius-md)' }}>
+        <Link to="/mapa" className="btn btn-secondary rounded-md">
           <MapPinned size={16} /> Mapa
         </Link>
-        <Link
-          to="/primeiros-socorros"
-          className="btn btn-secondary"
-          style={{ borderRadius: 'var(--radius-md)' }}
-        >
+        <Link to="/primeiros-socorros" className="btn btn-secondary rounded-md">
           <BookOpen size={16} /> Socorros
         </Link>
       </div>

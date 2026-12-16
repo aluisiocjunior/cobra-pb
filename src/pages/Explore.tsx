@@ -4,10 +4,14 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Search, MapPinned, Filter } from 'lucide-react'
 import { fetchCatalog, fetchRecentSightings } from '../lib/queries'
 import { useFetch } from '../lib/useFetch'
+import { useLoadMore } from '../lib/useLoadMore'
+import LoadMoreButton from '../components/LoadMoreButton'
 import { useSightingFilters } from '../lib/useSightingFilters'
 import SpeciesStamp from '../components/SpeciesStamp'
 import SightingFilterPanel from '../components/SightingFilterPanel'
 import SightingListItem from '../components/SightingListItem'
+
+const PAGE_SIZE = 30
 
 export default function Explore() {
   const [params, setParams] = useSearchParams()
@@ -17,10 +21,10 @@ export default function Explore() {
   const [showFilters, setShowFilters] = useState(false)
 
   const catalog = useFetch(fetchCatalog, 'catalog')
-  const records = useFetch(fetchRecentSightings, 'records')
+  const records = useLoadMore(fetchRecentSightings, PAGE_SIZE, 'records')
   const species = useMemo(() => catalog.data ?? [], [catalog.data])
-  const sightings = useMemo(() => records.data ?? [], [records.data])
-  const loading = tab === 'catalogo' ? catalog.loading : records.loading
+  const sightings = records.items
+  const loading = tab === 'catalogo' ? catalog.loading : records.loading && sightings.length === 0
 
   const filteredSpecies = useMemo(
     () =>
@@ -33,7 +37,7 @@ export default function Explore() {
 
   return (
     <div>
-      <div className="page-header" style={{ paddingBottom: '0.8rem' }}>
+      <div className="page-header pb-sm">
         <h1>Explorar</h1>
       </div>
 
@@ -81,11 +85,7 @@ export default function Explore() {
           </>
         )}
 
-        <Link
-          to="/mapa"
-          className="btn btn-outline btn-sm btn-auto"
-          style={{ borderRadius: '8px' }}
-        >
+        <Link to="/mapa" className="btn btn-outline btn-sm btn-auto rounded">
           <MapPinned size={14} /> Ver no mapa
         </Link>
       </div>
@@ -124,6 +124,11 @@ export default function Explore() {
           {f.filtered.map((r) => (
             <SightingListItem sighting={r} showTime={false} key={r.id} />
           ))}
+          <LoadMoreButton
+            visible={records.hasMore}
+            loading={records.loading && sightings.length > 0}
+            onClick={records.loadMore}
+          />
           {f.filtered.length === 0 && (
             <p className="center-note">
               {sightings.length === 0

@@ -1,51 +1,50 @@
 import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
-import { useFetch } from '../../lib/useFetch'
+import { useLoadMore } from '../../lib/useLoadMore'
+import LoadMoreButton from '../../components/LoadMoreButton'
 import { REVIEW_SELECT } from './queries'
 import { useAuth } from '../../context/useAuth'
 import SightingCard from './SightingCard'
 import { type Item } from './types'
 
-type RemovedBy = Record<string, { name: string; at: string }>
-
-async function fetchTrash(): Promise<{ items: Item[]; removedBy: RemovedBy }> {
+async function fetchTrash(limit: number): Promise<Item[]> {
   const { data } = await supabase
     .from('sightings')
     .select(REVIEW_SELECT)
     .not('deleted_at', 'is', null)
     .order('deleted_at', { ascending: false })
-    .limit(200)
+    .limit(limit)
   const items = (data as unknown as Item[]) ?? []
-  const removedBy: RemovedBy = {}
-  if (items.length > 0) {
-    const { data: actions } = await supabase
-      .from('moderation_actions')
-      .select('sighting_id,created_at,actor:profiles!moderation_actions_actor_id_fkey(full_name)')
-      .eq('action', 'removido')
-      .in(
-        'sighting_id',
-        items.map((i) => i.id),
-      )
-      .order('created_at', { ascending: false })
-    const rows =
-      (actions as unknown as {
-        sighting_id: string
-        created_at: string
-        actor: { full_name: string } | null
-      }[]) ?? []
-    for (const a of rows) {
-      removedBy[a.sighting_id] ??= { name: a.actor?.full_name ?? '—', at: a.created_at }
+  if (items.length === 0) return items
+  const { data: actions } = await supabase
+    .from('moderation_actions')
+    .select('sighting_id,created_at,actor:profiles!moderation_actions_actor_id_fkey(full_name)')
+    .eq('action', 'removido')
+    .in(
+      'sighting_id',
+      items.map((i) => i.id),
+    )
+    .order('created_at', { ascending: false })
+  const rows =
+    (actions as unknown as {
+      sighting_id: string
+      created_at: string
+      actor: { full_name: string } | null
+    }[]) ?? []
+  // A ação mais recente de cada registro indica quem o removeu.
+  for (const action of rows) {
+    const item = items.find((i) => i.id === action.sighting_id)
+    if (item && !item.removed) {
+      item.removed = { name: action.actor?.full_name ?? '—', at: action.created_at }
     }
   }
-  return { items, removedBy }
+  return items
 }
 
 export default function Trash() {
   const { session } = useAuth()
-  const { data, loading, reload } = useFetch(fetchTrash, 'trash')
-  const items = data?.items ?? []
-  const removedBy = data?.removedBy ?? {}
+  const { items, loading, reload, hasMore, loadMore } = useLoadMore(fetchTrash, 20, 'trash')
   const [busyId, setBusyId] = useState<string | null>(null)
 
   async function restore(id: string) {
@@ -67,22 +66,21 @@ export default function Trash() {
       </p>
       {loading && <p className="center-note">Carregando…</p>}
       {!loading && items.length === 0 && <p className="center-note">Nenhum registro removido.</p>}
-      <div style={{ display: 'grid', gap: '0.9rem' }}>
+      <div className="stack-lg">
         {items.map((it) => (
           <SightingCard
             key={it.id}
             it={it}
             footer={
               <>
-                {removedBy[it.id] && (
-                  <p className="hint" style={{ marginBottom: '0.6rem' }}>
-                    Removido por <strong>{removedBy[it.id].name}</strong> em{' '}
-                    {new Date(removedBy[it.id].at).toLocaleString('pt-BR')}
+                {it.removed && (
+                  <p className="hint mb-sm">
+                    Removido por <strong>{it.removed.name}</strong> em{' '}
+                    {new Date(it.removed.at).toLocaleString('pt-BR')}
                   </p>
                 )}
                 <button
-                  className="btn btn-secondary btn-sm btn-auto"
-                  style={{ borderRadius: '8px' }}
+                  className="btn btn-secondary btn-sm btn-auto rounded"
                   disabled={busyId === it.id}
                   onClick={() => restore(it.id)}
                 >
@@ -93,6 +91,7 @@ export default function Trash() {
           />
         ))}
       </div>
+      <LoadMoreButton visible={hasMore} loading={loading && items.length > 0} onClick={loadMore} />
     </div>
   )
 }

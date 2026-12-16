@@ -66,11 +66,7 @@ export default function Login() {
               placeholder="••••••••"
             />
           </div>
-          {error && (
-            <p className="error-text" style={{ marginBottom: '1rem' }}>
-              {error}
-            </p>
-          )}
+          {error && <p className="error-text mb-md">{error}</p>}
           <button
             className="btn btn-primary"
             type="submit"
@@ -82,7 +78,7 @@ export default function Login() {
         </form>
         <p style={{ textAlign: 'center', fontSize: '0.9rem', color: 'var(--cinza-medio)' }}>
           Não tem conta?{' '}
-          <Link to="/cadastrar" style={{ fontWeight: 700 }}>
+          <Link to="/cadastrar" className="bold">
             Cadastre-se gratuitamente
           </Link>
         </p>

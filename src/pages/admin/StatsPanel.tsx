@@ -129,18 +129,7 @@ export default function StatsPanel({ onNavigate }: { onNavigate: (tab: AdminTab)
     <div>
       {quick && <QuickStatsGrid quick={quick} onNavigate={onNavigate} />}
 
-      <h3
-        style={{
-          fontSize: '0.85rem',
-          color: 'var(--cinza-fraco)',
-          fontWeight: 700,
-          textTransform: 'uppercase',
-          letterSpacing: '0.06em',
-          marginBottom: '0.6rem',
-        }}
-      >
-        Registros por status
-      </h3>
+      <h3 className="section-label">Registros por status</h3>
       <div className="card" style={{ marginBottom: '1.2rem', padding: '1rem 0.5rem' }}>
         <ResponsiveContainer width="100%" height={220}>
           <BarChart data={byStatus}>
@@ -162,18 +151,7 @@ export default function StatsPanel({ onNavigate }: { onNavigate: (tab: AdminTab)
 
       {bySpecies.length > 0 && (
         <>
-          <h3
-            style={{
-              fontSize: '0.85rem',
-              color: 'var(--cinza-fraco)',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.06em',
-              marginBottom: '0.6rem',
-            }}
-          >
-            Espécies mais registradas (aprovados)
-          </h3>
+          <h3 className="section-label">Espécies mais registradas (aprovados)</h3>
           <div className="card" style={{ marginBottom: '1.2rem', padding: '1rem 0.5rem' }}>
             <ResponsiveContainer width="100%" height={Math.max(180, bySpecies.length * 36)}>
               <BarChart data={bySpecies} layout="vertical" margin={{ left: 8 }}>
@@ -190,18 +168,7 @@ export default function StatsPanel({ onNavigate }: { onNavigate: (tab: AdminTab)
 
       {byMunicipio.length > 0 && (
         <>
-          <h3
-            style={{
-              fontSize: '0.85rem',
-              color: 'var(--cinza-fraco)',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.06em',
-              marginBottom: '0.6rem',
-            }}
-          >
-            Municípios com mais registros
-          </h3>
+          <h3 className="section-label">Municípios com mais registros</h3>
           <div className="card" style={{ marginBottom: '1.2rem', padding: '1rem 0.5rem' }}>
             <ResponsiveContainer width="100%" height={Math.max(180, byMunicipio.length * 36)}>
               <BarChart data={byMunicipio} layout="vertical" margin={{ left: 8 }}>
@@ -218,18 +185,7 @@ export default function StatsPanel({ onNavigate }: { onNavigate: (tab: AdminTab)
 
       {byMonth.length > 1 && (
         <>
-          <h3
-            style={{
-              fontSize: '0.85rem',
-              color: 'var(--cinza-fraco)',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.06em',
-              marginBottom: '0.6rem',
-            }}
-          >
-            Registros aprovados ao longo do tempo
-          </h3>
+          <h3 className="section-label">Registros aprovados ao longo do tempo</h3>
           <div className="card" style={{ marginBottom: '1.2rem', padding: '1rem 0.5rem' }}>
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={byMonth}>
@@ -250,18 +206,7 @@ export default function StatsPanel({ onNavigate }: { onNavigate: (tab: AdminTab)
         </>
       )}
 
-      <h3
-        style={{
-          fontSize: '0.85rem',
-          color: 'var(--cinza-fraco)',
-          fontWeight: 700,
-          textTransform: 'uppercase',
-          letterSpacing: '0.06em',
-          marginBottom: '0.6rem',
-        }}
-      >
-        Identificação dos aprovados
-      </h3>
+      <h3 className="section-label">Identificação dos aprovados</h3>
       <div
         className="card"
         style={{ display: 'flex', alignItems: 'center', gap: '1.2rem', padding: '1rem' }}
@@ -328,19 +273,11 @@ function QuickStatsGrid({
       className="stat-grid"
       style={{ margin: '0 0 1.4rem', gridTemplateColumns: 'repeat(2,1fr)' }}
     >
-      <div
-        className="stat-box"
-        style={{ cursor: 'pointer' }}
-        onClick={() => onNavigate('aprovados')}
-      >
+      <div className="stat-box pointer" onClick={() => onNavigate('aprovados')}>
         <span className="n">{quick.total_sightings}</span>
         <span className="l">registros aprovados</span>
       </div>
-      <div
-        className="stat-box"
-        style={{ cursor: 'pointer' }}
-        onClick={() => onNavigate('especies')}
-      >
+      <div className="stat-box pointer" onClick={() => onNavigate('especies')}>
         <span className="n">{quick.total_species}</span>
         <span className="l">espécies ativas</span>
       </div>
@@ -348,11 +285,7 @@ function QuickStatsGrid({
         <span className="n">{quick.municipalities}</span>
         <span className="l">municípios</span>
       </Link>
-      <div
-        className="stat-box"
-        style={{ cursor: 'pointer' }}
-        onClick={() => onNavigate('usuarios')}
-      >
+      <div className="stat-box pointer" onClick={() => onNavigate('usuarios')}>
         <span className="n">{quick.total_users}</span>
         <span className="l">usuários ativos</span>
       </div>

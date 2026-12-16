@@ -67,8 +67,8 @@ export default function App() {
             </span>
             É uma cobra venenosa?
           </Link>
-          <div style={{ flex: 1 }} />
-          <Link to="/o-que-fazer" title="O que fazer?" style={{ color: 'var(--cinza-medio)' }}>
+          <div className="flex-1" />
+          <Link to="/o-que-fazer" title="O que fazer?" className="text-muted">
             <ShieldAlert size={20} />
           </Link>
           {!isAuthenticated && (

@@ -113,7 +113,7 @@ export default function PhotoUploader({ items, onChange, maxItems = 8 }: Props) 
         type="file"
         accept="image/*,video/*"
         capture="environment"
-        style={{ display: 'none' }}
+        className="hidden"
         onChange={(e) => {
           addFiles(e.target.files)
           e.target.value = ''
@@ -124,7 +124,7 @@ export default function PhotoUploader({ items, onChange, maxItems = 8 }: Props) 
         type="file"
         accept="image/*,video/*,.pdf"
         multiple
-        style={{ display: 'none' }}
+        className="hidden"
         onChange={(e) => {
           addFiles(e.target.files)
           e.target.value = ''

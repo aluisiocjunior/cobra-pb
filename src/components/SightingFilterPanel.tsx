@@ -7,7 +7,7 @@ type Filters = ReturnType<typeof useSightingFilters>
    (aba Registros) — mesmo visual e mesmo comportamento nos dois lugares. */
 export default function SightingFilterPanel({ f, onClose }: { f: Filters; onClose: () => void }) {
   return (
-    <div className="card" style={{ marginBottom: '1rem' }}>
+    <div className="card mb-md">
       <div
         style={{
           display: 'flex',
@@ -16,12 +16,8 @@ export default function SightingFilterPanel({ f, onClose }: { f: Filters; onClos
           marginBottom: '0.7rem',
         }}
       >
-        <strong style={{ fontSize: '0.9rem' }}>Filtrar registros</strong>
-        <button
-          onClick={onClose}
-          aria-label="Fechar filtros"
-          style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0.2rem' }}
-        >
+        <strong className="text-base">Filtrar registros</strong>
+        <button onClick={onClose} aria-label="Fechar filtros" className="icon-plain">
           <X size={18} />
         </button>
       </div>
@@ -99,11 +95,7 @@ export default function SightingFilterPanel({ f, onClose }: { f: Filters; onClos
         </select>
       </div>
       {f.activeFilterCount > 0 && (
-        <button
-          className="btn btn-outline btn-sm"
-          style={{ borderRadius: '8px' }}
-          onClick={f.clearFilters}
-        >
+        <button className="btn btn-outline btn-sm rounded" onClick={f.clearFilters}>
           Limpar filtros
         </button>
       )}

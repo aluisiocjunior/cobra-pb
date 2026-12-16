@@ -38,7 +38,7 @@ export default function Admin() {
 
   return (
     <div>
-      <div className="page-header" style={{ paddingBottom: '0.8rem' }}>
+      <div className="page-header pb-sm">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <ShieldCheck size={22} color="var(--vermelho)" />
           <h1 style={{ margin: 0 }}>Administração</h1>
@@ -59,7 +59,7 @@ export default function Admin() {
             className={tab === 'removidos' ? 'active' : ''}
             onClick={() => setTab('removidos')}
           >
-            <Trash2 size={13} style={{ verticalAlign: '-2px', marginRight: '0.25rem' }} />
+            <Trash2 size={13} className="icon-inline" />
             Removidos
           </button>
         )}
@@ -68,7 +68,7 @@ export default function Admin() {
             className={tab === 'denuncias' ? 'active' : ''}
             onClick={() => setTab('denuncias')}
           >
-            <Flag size={13} style={{ verticalAlign: '-2px', marginRight: '0.25rem' }} />
+            <Flag size={13} className="icon-inline" />
             Denúncias{pendingReports > 0 ? ` (${pendingReports})` : ''}
           </button>
         )}
@@ -77,7 +77,7 @@ export default function Admin() {
             className={tab === 'estatisticas' ? 'active' : ''}
             onClick={() => setTab('estatisticas')}
           >
-            <BarChart3 size={13} style={{ verticalAlign: '-2px', marginRight: '0.25rem' }} />
+            <BarChart3 size={13} className="icon-inline" />
             Estatísticas
           </button>
         )}
@@ -88,13 +88,13 @@ export default function Admin() {
         )}
         {isAdmin && (
           <button className={tab === 'conteudo' ? 'active' : ''} onClick={() => setTab('conteudo')}>
-            <FileText size={13} style={{ verticalAlign: '-2px', marginRight: '0.25rem' }} />
+            <FileText size={13} className="icon-inline" />
             Conteúdo
           </button>
         )}
         {isAdmin && (
           <button className={tab === 'usuarios' ? 'active' : ''} onClick={() => setTab('usuarios')}>
-            <Users size={13} style={{ verticalAlign: '-2px', marginRight: '0.25rem' }} />
+            <Users size={13} className="icon-inline" />
             Usuários
           </button>
         )}

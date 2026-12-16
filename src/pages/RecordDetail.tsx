@@ -176,17 +176,9 @@ export default function RecordDetail() {
                 style={{ aspectRatio: '4/3', overflow: 'hidden', background: 'var(--fundo)' }}
               >
                 {p.media_type === 'video' ? (
-                  <video
-                    src={p.url}
-                    controls
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                  />
+                  <video src={p.url} controls className="cover" />
                 ) : (
-                  <img
-                    src={p.url}
-                    alt=""
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                  />
+                  <img src={p.url} alt="" className="cover" />
                 )}
               </div>
             ))}
@@ -248,7 +240,7 @@ export default function RecordDetail() {
             {STATUS_LABELS[record.status]}
           </span>
         )}
-        <h1 style={{ marginTop: '0.5rem' }}>
+        <h1 className="mt-sm">
           {record.species_display_name ?? record.reported_name ?? 'Espécie não informada'}
         </h1>
         {!record.identification_confirmed && (
@@ -272,19 +264,8 @@ export default function RecordDetail() {
           {record.author_name && <R l="Registrado por">{record.author_name}</R>}
         </div>
         {record.notes && (
-          <div style={{ marginTop: '0.5rem' }}>
-            <h3
-              style={{
-                color: 'var(--cinza-fraco)',
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                marginBottom: '0.3rem',
-              }}
-            >
-              Observações
-            </h3>
+          <div className="mt-sm">
+            <h3 className="micro-label">Observações</h3>
             <p>{record.notes}</p>
           </div>
         )}
@@ -337,16 +318,14 @@ export default function RecordDetail() {
                 )}
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                   <button
-                    className="btn btn-primary btn-sm btn-auto"
-                    style={{ borderRadius: '8px' }}
+                    className="btn btn-primary btn-sm btn-auto rounded"
                     disabled={!reportReason || reportBusy}
                     onClick={submitReport}
                   >
                     {reportBusy ? 'Enviando…' : 'Enviar denúncia'}
                   </button>
                   <button
-                    className="btn btn-outline btn-sm btn-auto"
-                    style={{ borderRadius: '8px' }}
+                    className="btn btn-outline btn-sm btn-auto rounded"
                     onClick={() => setShowReport(false)}
                   >
                     Cancelar

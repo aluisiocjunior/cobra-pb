@@ -69,10 +69,9 @@ export default function UserManagement() {
                 </div>
               </div>
             </div>
-            <div style={{ display: 'flex', gap: '0.4rem' }}>
+            <div className="row-tight">
               <select
-                className="input"
-                style={{ flex: 1, fontSize: '0.82rem', padding: '0.5rem 0.6rem' }}
+                className="input select-compact"
                 value={u.role}
                 disabled={busyId === u.id || u.id === profile?.id}
                 onChange={(e) => update(u.id, { role: e.target.value as Role })}
@@ -84,8 +83,7 @@ export default function UserManagement() {
                 ))}
               </select>
               <button
-                className="btn btn-outline btn-sm btn-auto"
-                style={{ borderRadius: '8px' }}
+                className="btn btn-outline btn-sm btn-auto rounded"
                 disabled={busyId === u.id || u.id === profile?.id}
                 onClick={() => update(u.id, { active: !u.active })}
               >

@@ -66,12 +66,12 @@ function ContentEditor({ pageKey, label }: { pageKey: string; label: string }) {
   }
 
   return (
-    <div className="card" style={{ marginBottom: '1.2rem' }}>
+    <div className="card mb-lg">
       <strong style={{ fontSize: '0.95rem', display: 'block', marginBottom: '0.3rem' }}>
         {label}
       </strong>
       {updatedAt && (
-        <p className="hint" style={{ marginBottom: '0.6rem' }}>
+        <p className="hint mb-sm">
           Última atualização: {new Date(updatedAt).toLocaleString('pt-BR')}
           {updatedByName && ` por ${updatedByName}`}
         </p>
@@ -97,16 +97,14 @@ function ContentEditor({ pageKey, label }: { pageKey: string; label: string }) {
           />
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.6rem' }}>
             <button
-              className="btn btn-primary btn-sm btn-auto"
-              style={{ borderRadius: '8px' }}
+              className="btn btn-primary btn-sm btn-auto rounded"
               disabled={saving}
               onClick={save}
             >
               {saving ? 'Salvando…' : 'Salvar'}
             </button>
             <button
-              className="btn btn-outline btn-sm btn-auto"
-              style={{ borderRadius: '8px' }}
+              className="btn btn-outline btn-sm btn-auto rounded"
               onClick={() => fileRef.current?.click()}
             >
               <Upload size={14} /> Carregar de arquivo (.txt)
@@ -115,7 +113,7 @@ function ContentEditor({ pageKey, label }: { pageKey: string; label: string }) {
               ref={fileRef}
               type="file"
               accept=".txt,text/plain"
-              style={{ display: 'none' }}
+              className="hidden"
               onChange={onFile}
             />
           </div>
@@ -133,7 +131,7 @@ function ContentEditor({ pageKey, label }: { pageKey: string; label: string }) {
 export default function ContentManagement() {
   return (
     <div>
-      <p className="hint" style={{ marginBottom: '1rem' }}>
+      <p className="hint mb-md">
         <FileText size={13} style={{ verticalAlign: '-2px', marginRight: '0.3rem' }} />
         Texto simples (sem formatação/HTML) — use linhas em branco para separar parágrafos. O botão
         "LIGAR PARA O SAMU — 192" continua fixo, fora deste texto.

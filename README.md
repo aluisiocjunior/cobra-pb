@@ -42,11 +42,12 @@ src/
   components/     Componentes reutilizáveis (NavBar, PhotoUploader, SpeciesStamp…)
   context/        Autenticação: auth-context.ts, AuthContext.tsx (provider), useAuth.ts
   lib/            Cliente Supabase, consultas (queries.ts), useFetch, tipos, formatação, push
-  pages/          Uma rota por arquivo; pages/admin/ tem um módulo por aba do painel
+  pages/          Uma rota por arquivo; subpastas agrupam as partes de cada tela:
+                  admin/ (abas do painel), profile/, register/ (assistente) e species-admin/
   sw.ts           Service worker (cache offline e push)
 middleware.ts     Edge Middleware: meta tags Open Graph para bots em /registro/:id
 supabase/
-  functions/      Edge Functions versionadas (notificações push)
+  functions/      Edge Functions versionadas (notificações push e exclusão de conta)
 ```
 
 ## Domínio

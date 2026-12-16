@@ -7,6 +7,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
 import { Filter, X } from 'lucide-react'
 import { fetchMapSightings, fetchMunicipioNames, fetchSpeciesOptions } from '../lib/queries'
 import { useFetch } from '../lib/useFetch'
+import { SEASONS, VEGETATION_TYPES } from '../lib/options'
 import type { SightingMapPoint } from '../lib/queries'
 
 const PB: [number, number] = [-7.12, -36.72]
@@ -57,17 +58,6 @@ function ClusterLayer({ sightings }: { sightings: SightingMapPoint[] }) {
   }, [sightings, map])
   return null
 }
-
-const SEASONS = ['Verão', 'Outono', 'Inverno', 'Primavera']
-const VEG_TYPES = [
-  'Mata Atlântica',
-  'Caatinga',
-  'Brejo de altitude',
-  'Área urbana',
-  'Área agrícola/rural',
-  'Restinga/litoral',
-  'Outro',
-]
 
 export default function MapPage() {
   const points = useFetch(fetchMapSightings, 'map')
@@ -158,11 +148,8 @@ export default function MapPage() {
               marginBottom: '0.7rem',
             }}
           >
-            <strong style={{ fontSize: '0.9rem' }}>Filtrar registros</strong>
-            <button
-              onClick={() => setShowFilters(false)}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0.2rem' }}
-            >
+            <strong className="text-base">Filtrar registros</strong>
+            <button onClick={() => setShowFilters(false)} className="icon-plain">
               <X size={18} />
             </button>
           </div>
@@ -213,7 +200,7 @@ export default function MapPage() {
             <label>Vegetação</label>
             <select className="input" value={fVeg} onChange={(e) => setFVeg(e.target.value)}>
               <option value="">Todas</option>
-              {VEG_TYPES.map((v) => (
+              {VEGETATION_TYPES.map((v) => (
                 <option key={v} value={v}>
                   {v}
                 </option>
@@ -252,11 +239,7 @@ export default function MapPage() {
             </div>
           </div>
           {activeFilterCount > 0 && (
-            <button
-              className="btn btn-outline btn-sm"
-              style={{ borderRadius: '8px' }}
-              onClick={clearFilters}
-            >
+            <button className="btn btn-outline btn-sm rounded" onClick={clearFilters}>
               Limpar filtros
             </button>
           )}

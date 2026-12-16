@@ -65,7 +65,7 @@ export default function PrivacyPolicy() {
         Usamos os seguintes prestadores de serviço para operar o app, que processam dados em nosso
         nome sob obrigação de confidencialidade:
       </p>
-      <ul style={{ paddingLeft: '1.2rem', marginBottom: '1em' }}>
+      <ul className="bullet-list">
         <li>
           <strong>Supabase</strong> — banco de dados, autenticação e armazenamento de fotos/vídeos.
         </li>
@@ -87,7 +87,7 @@ export default function PrivacyPolicy() {
 
       <h2>6. Seus direitos (LGPD)</h2>
       <p>Você pode, a qualquer momento:</p>
-      <ul style={{ paddingLeft: '1.2rem', marginBottom: '1em' }}>
+      <ul className="bullet-list">
         <li>
           Acessar e corrigir seus dados — diretamente em <Link to="/perfil">Perfil</Link>.
         </li>

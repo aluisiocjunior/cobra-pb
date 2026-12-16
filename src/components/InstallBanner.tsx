@@ -69,26 +69,21 @@ export default function InstallBanner() {
         >
           <Download size={18} />
         </div>
-        <div style={{ flex: 1 }}>
+        <div className="flex-1">
           <h3 style={{ marginBottom: '0.2rem' }}>Instale o app</h3>
           <p style={{ margin: '0 0 0.6rem', fontSize: '0.85rem' }}>
             Instale na tela de início para receber notificações de novos avistamentos e abrir mais
             rápido.
           </p>
           {deferredPrompt && (
-            <button
-              className="btn btn-vermelho btn-sm btn-auto"
-              style={{ borderRadius: 8 }}
-              onClick={install}
-            >
+            <button className="btn btn-vermelho btn-sm btn-auto rounded" onClick={install}>
               Instalar agora
             </button>
           )}
           {!deferredPrompt && isIOS() && (
             <>
               <button
-                className="btn btn-outline btn-sm btn-auto"
-                style={{ borderRadius: 8 }}
+                className="btn btn-outline btn-sm btn-auto rounded"
                 onClick={() => setShowIosSteps((v) => !v)}
               >
                 Como instalar

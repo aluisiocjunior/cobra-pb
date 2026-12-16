@@ -51,11 +51,7 @@ export default function SpeciesDetail() {
       <div style={{ position: 'relative' }}>
         <div style={{ aspectRatio: '4/3', background: 'var(--cinza-linha)', overflow: 'hidden' }}>
           {species.image_url && (
-            <img
-              src={species.image_url}
-              alt={species.common_name}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
+            <img src={species.image_url} alt={species.common_name} className="cover" />
           )}
         </div>
         {species.photo_credit && <p className="photo-credit">Foto: {species.photo_credit}</p>}
@@ -65,13 +61,13 @@ export default function SpeciesDetail() {
       </div>
       <div className="page">
         <SpeciesStamp venomous={species.venomous} confirmed />
-        <h1 style={{ marginTop: '0.5rem' }}>{species.common_name}</h1>
+        <h1 className="mt-sm">{species.common_name}</h1>
         <p style={{ fontStyle: 'italic', color: 'var(--cinza-fraco)', marginTop: '-0.4rem' }}>
           {species.scientific_name}
           {species.family ? ` · ${species.family}` : ''}
         </p>
         {photos.length > 0 && (
-          <div className="photo-grid" style={{ marginBottom: '1.2rem' }}>
+          <div className="photo-grid mb-lg">
             {photos.map((p) => (
               <div className="photo-tile" key={p.id}>
                 <img src={p.url} alt={species.common_name} />
@@ -88,21 +84,13 @@ export default function SpeciesDetail() {
             marginBottom: '1.2rem',
           }}
         >
-          <div className="card" style={{ textAlign: 'center', padding: '0.8rem' }}>
-            <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--vermelho)' }}>
-              {data?.recordCount ?? 0}
-            </div>
-            <div style={{ fontSize: '0.7rem', color: 'var(--cinza-fraco)', fontWeight: 600 }}>
-              REGISTROS
-            </div>
+          <div className="card stat-card">
+            <div className="stat-number">{data?.recordCount ?? 0}</div>
+            <div className="stat-label">REGISTROS</div>
           </div>
-          <div className="card" style={{ textAlign: 'center', padding: '0.8rem' }}>
-            <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--vermelho)' }}>
-              {muns.length}
-            </div>
-            <div style={{ fontSize: '0.7rem', color: 'var(--cinza-fraco)', fontWeight: 600 }}>
-              MUNICÍPIOS
-            </div>
+          <div className="card stat-card">
+            <div className="stat-number">{muns.length}</div>
+            <div className="stat-label">MUNICÍPIOS</div>
           </div>
         </div>
         {species.description && <S t="Sobre">{species.description}</S>}
@@ -146,18 +134,7 @@ export default function SpeciesDetail() {
 function S({ t, children }: { t: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: '1.1rem' }}>
-      <h3
-        style={{
-          color: 'var(--cinza-fraco)',
-          fontSize: '0.72rem',
-          fontWeight: 700,
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          marginBottom: '0.3rem',
-        }}
-      >
-        {t}
-      </h3>
+      <h3 className="micro-label">{t}</h3>
       <div style={{ fontSize: '0.92rem' }}>{children}</div>
     </div>
   )

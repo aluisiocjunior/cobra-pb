@@ -14,7 +14,7 @@ export default function WhatToDo() {
       <h1>O que fazer ao ver uma cobra?</h1>
 
       <div className="card" style={{ margin: '1rem 0 1.2rem' }}>
-        <p style={{ margin: 0, fontSize: '0.92rem', whiteSpace: 'pre-line' }}>{content}</p>
+        <p className="prose-text">{content}</p>
       </div>
 
       <div className="banner banner-warn">

@@ -3,6 +3,40 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento
 [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.3.0] - 2026-12-18
+
+LGPD, paginação, administração de espécies e organização do código.
+
+### Adicionado
+
+- **LGPD:** em Perfil > Meus dados, o usuário baixa uma cópia dos próprios dados (JSON) e exclui a
+  conta. A exclusão roda na Edge Function `delete-account`, apaga registros, fotos e perfil e
+  recusa a exclusão do único administrador ativo.
+- "Carregar mais" na Home, no Explorar e nas listas de aprovados, removidos e denúncias do admin.
+- Administração de espécies: crédito da foto, mapa de ocorrência e galeria de fotos adicionais
+  (cada uma com crédito), com envio comprimido em WebP.
+
+### Alterado
+
+- `RegisterSighting` (590 linhas) dividido em `pages/register/` (formulário, gravação, etapas e
+  assistente), com nomes legíveis no lugar de abreviações.
+- `Profile` e `SpeciesManagement` divididos em componentes (`pages/profile/`, `pages/species-admin/`).
+- Opções de formulário centralizadas em `lib/options.ts`; `ChoiceChips` e `Field` compartilhados.
+- Estilos inline: de 324 para 144 ocorrências, substituídos por classes utilitárias e por classes
+  por componente. As telas foram comparadas com capturas de referência (diferença de 1 a 2 px).
+
+### Banco
+
+- Colunas de autoria de moderação (`actor_id`, `reviewed_by`, `identified_by`, `resolved_by`,
+  `updated_by`) passam a aceitar nulo; o histórico é mantido quando o autor é excluído.
+- Removidas as tabelas sem uso `first_aid_info` e `species_backup_20261216`.
+- Migração `20261218_lgpd_e_limpeza.sql`.
+
+### Pendências
+
+- Cerca de 140 estilos inline restantes são ajustes únicos de componentes.
+- A exclusão de conta ainda não foi exercitada ponta a ponta em produção.
+
 ## [1.2.0] - 2026-12-17
 
 Endurecimento de segurança, desempenho e organização do código.

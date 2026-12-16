@@ -55,14 +55,14 @@ export default function FirstAid() {
         <Phone size={20} /> LIGAR PARA O SAMU — 192
       </a>
 
-      <h2 style={{ fontSize: '0.95rem' }}>O que fazer</h2>
+      <h2 className="text-md">O que fazer</h2>
       <StepGrid steps={DO_STEPS} />
 
       <h2 style={{ fontSize: '0.95rem', color: 'var(--vermelho)' }}>Nunca faça</h2>
       <StepGrid steps={DONT_STEPS} />
 
       <div className="card" style={{ marginBottom: '1.1rem' }}>
-        <p style={{ margin: 0, fontSize: '0.92rem', whiteSpace: 'pre-line' }}>{content}</p>
+        <p className="prose-text">{content}</p>
       </div>
 
       <p className="field hint">Conteúdo baseado no guia técnico “É uma Cobra Peçonhenta?”.</p>

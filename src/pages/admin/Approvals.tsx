@@ -91,7 +91,7 @@ export default function Approvals() {
       {!loading && items.length === 0 && (
         <p className="center-note">Nenhum registro pendente. 🎉</p>
       )}
-      <div style={{ display: 'grid', gap: '0.9rem' }}>
+      <div className="stack-lg">
         {items.map((it) => (
           <SightingCard
             key={it.id}
@@ -101,8 +101,7 @@ export default function Approvals() {
                 {isAdmin && (
                   <div style={{ display: 'flex', gap: '0.4rem', marginBottom: '0.4rem' }}>
                     <select
-                      className="input"
-                      style={{ flex: 1, fontSize: '0.82rem', padding: '0.5rem 0.6rem' }}
+                      className="input select-compact"
                       value={cc[it.id] ?? ''}
                       onChange={(e) => setCc((c) => ({ ...c, [it.id]: e.target.value }))}
                     >
@@ -114,8 +113,7 @@ export default function Approvals() {
                       ))}
                     </select>
                     <button
-                      className="btn btn-secondary btn-sm btn-auto"
-                      style={{ borderRadius: '8px' }}
+                      className="btn btn-secondary btn-sm btn-auto rounded"
                       disabled={!cc[it.id] || busyId === it.id}
                       onClick={() => confSp(it.id)}
                     >
@@ -130,32 +128,28 @@ export default function Approvals() {
                 )}
                 <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                   <button
-                    className="btn btn-primary btn-sm btn-auto"
-                    style={{ borderRadius: '8px' }}
+                    className="btn btn-primary btn-sm btn-auto rounded"
                     disabled={busyId === it.id}
                     onClick={() => act(it.id, 'aprovado', 'aprovado')}
                   >
                     <Check size={14} /> Aprovar
                   </button>
                   <button
-                    className="btn btn-outline btn-sm btn-auto"
-                    style={{ borderRadius: '8px' }}
+                    className="btn btn-outline btn-sm btn-auto rounded"
                     disabled={busyId === it.id}
                     onClick={() => reqCorr(it.id)}
                   >
                     <MessageSquareWarning size={14} /> Correção
                   </button>
                   <button
-                    className="btn btn-outline btn-sm btn-auto"
-                    style={{ borderRadius: '8px' }}
+                    className="btn btn-outline btn-sm btn-auto rounded"
                     disabled={busyId === it.id}
                     onClick={() => act(it.id, 'revisao_especialista', 'revisao_especialista')}
                   >
                     <Stethoscope size={14} /> Especialista
                   </button>
                   <button
-                    className="btn btn-danger btn-sm btn-auto"
-                    style={{ borderRadius: '8px' }}
+                    className="btn btn-danger btn-sm btn-auto rounded"
                     disabled={busyId === it.id}
                     onClick={() => act(it.id, 'rejeitado', 'rejeitado')}
                   >
@@ -175,14 +169,12 @@ export default function Approvals() {
                   >
                     <Link
                       to={`/registrar/${it.id}`}
-                      className="btn btn-outline btn-sm btn-auto"
-                      style={{ borderRadius: '8px' }}
+                      className="btn btn-outline btn-sm btn-auto rounded"
                     >
                       <Pencil size={14} /> Editar
                     </Link>
                     <button
-                      className="btn btn-danger btn-sm btn-auto"
-                      style={{ borderRadius: '8px' }}
+                      className="btn btn-danger btn-sm btn-auto rounded"
                       disabled={busyId === it.id}
                       onClick={() => del(it.id)}
                     >

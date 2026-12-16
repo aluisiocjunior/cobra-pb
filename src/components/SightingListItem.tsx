@@ -25,7 +25,7 @@ export default function SightingListItem({ sighting, showTime = true }: Props) {
       <div className="thumb">
         {sighting.primary_photo_url && <img src={sighting.primary_photo_url} alt="" />}
       </div>
-      <div style={{ flex: 1 }}>
+      <div className="flex-1">
         <div className="list-row-title">
           {sighting.species_display_name ?? sighting.reported_name ?? 'Espécie não informada'}
         </div>

@@ -12,11 +12,14 @@ export const REVIEW_SELECT = `
 `
 
 /** Registros para moderação: fila pendente (mais antigos primeiro) ou já aprovados. */
-export async function fetchReviewItems(scope: 'pendentes' | 'aprovados'): Promise<Item[]> {
+export async function fetchReviewItems(
+  scope: 'pendentes' | 'aprovados',
+  limit = 500,
+): Promise<Item[]> {
   const base = supabase.from('sightings').select(REVIEW_SELECT).is('deleted_at', null)
   const { data } =
     scope === 'pendentes'
       ? await base.in('status', PND).order('created_at', { ascending: true })
-      : await base.eq('status', 'aprovado').order('created_at', { ascending: false }).limit(200)
+      : await base.eq('status', 'aprovado').order('created_at', { ascending: false }).limit(limit)
   return (data as unknown as Item[]) ?? []
 }

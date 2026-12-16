@@ -129,7 +129,7 @@ export default function Signup() {
             />
             <span>
               Li e concordo com a{' '}
-              <Link to="/privacidade" target="_blank" style={{ fontWeight: 700 }}>
+              <Link to="/privacidade" target="_blank" className="bold">
                 Política de Privacidade
               </Link>
               , incluindo o uso da minha localização e fotos para o mapa colaborativo.
@@ -155,7 +155,7 @@ export default function Signup() {
         }}
       >
         Já tem conta?{' '}
-        <Link to="/entrar" style={{ fontWeight: 700 }}>
+        <Link to="/entrar" className="bold">
           Entrar
         </Link>
       </p>

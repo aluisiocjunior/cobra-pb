@@ -37,4 +37,6 @@ export interface Item {
   confirmed: { common_name: string; scientific_name: string; venomous: boolean } | null
   author: { full_name: string; phone: string | null } | null
   sighting_photos: SightingPhotoRow[]
+  /** Preenchido na lixeira: quem removeu e quando. */
+  removed?: { name: string; at: string }
 }
