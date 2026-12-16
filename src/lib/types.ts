@@ -35,6 +35,8 @@ export interface Species {
   genus: string | null
   venomous: boolean
   image_url: string | null
+  photo_credit?: string | null
+  distribution_map_url?: string | null
   description: string | null
   identification_features: string | null
   habitat: string | null
@@ -53,6 +55,7 @@ export interface SpeciesPhoto {
   url: string
   is_primary: boolean
   order_index: number
+  credit?: string | null
 }
 
 export interface Sighting {

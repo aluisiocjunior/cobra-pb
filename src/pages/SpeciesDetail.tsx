@@ -57,6 +57,7 @@ export default function SpeciesDetail() {
             />
           )}
         </div>
+        {species.photo_credit && <p className="photo-credit">Foto: {species.photo_credit}</p>}
         <Link to="/explorar" style={backStyle}>
           ← Catálogo
         </Link>
@@ -73,6 +74,7 @@ export default function SpeciesDetail() {
             {photos.map((p) => (
               <div className="photo-tile" key={p.id}>
                 <img src={p.url} alt={species.common_name} />
+                {p.credit && <span className="photo-credit">Foto: {p.credit}</span>}
               </div>
             ))}
           </div>
@@ -109,6 +111,20 @@ export default function SpeciesDetail() {
         {species.habitat && <S t="Habitat">{species.habitat}</S>}
         {species.occurrence_regions?.length > 0 && (
           <S t="Regiões na Paraíba">{species.occurrence_regions.join(', ')}</S>
+        )}
+        {species.distribution_map_url && (
+          <S t="Mapa de ocorrência">
+            <figure className="figure">
+              <img
+                src={species.distribution_map_url}
+                alt={`Mapa de ocorrência de ${species.common_name} na Paraíba`}
+                loading="lazy"
+              />
+              <figcaption>
+                Em azul, os municípios da Paraíba onde a espécie já foi registrada (guia técnico).
+              </figcaption>
+            </figure>
+          </S>
         )}
         {muns.length > 0 && <S t="Municípios com registro">{muns.join(', ')}</S>}
         {species.references_list?.length > 0 && (
