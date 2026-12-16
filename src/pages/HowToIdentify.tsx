@@ -50,7 +50,7 @@ export default function HowToIdentify() {
         de cobra de quatro ventas.
       </p>
       <Figure
-        src={`${IMG}/cabeca-viperidae.jpg`}
+        src={`${IMG}/cabeca-viperidae.webp`}
         alt="Desenho da cabeça de uma jararaca com narinas, fosseta loreal e olhos indicados"
         caption="Desenho da cabeça de uma Jararaca (Viperidae), as setas indicam as narinas, a fosseta loreal e os olhos. (Desenho: Washington Vieira)"
       />
@@ -65,7 +65,7 @@ export default function HowToIdentify() {
         dorso até o ventre, ou seja, circunda todo o corpo do animal.
       </p>
       <Figure
-        src={`${IMG}/cabeca-coral.jpg`}
+        src={`${IMG}/cabeca-coral.webp`}
         alt="Desenho da cabeça de uma coral verdadeira"
         caption="Desenho da cabeça de uma coral verdadeira (Elapidae) mostrando o padrão de coloração branco, preto e vermelho. (Desenho: Washington L. S. Vieira)."
       />
@@ -80,7 +80,7 @@ export default function HowToIdentify() {
         específica para sua identificação como cobra peçonhenta.
       </p>
       <Figure
-        src={`${IMG}/cabeca-dipsadidae.jpg`}
+        src={`${IMG}/cabeca-dipsadidae.webp`}
         alt="Desenho da cabeça de uma cobra verde"
         caption="Desenho da cabeça de uma cobra verde da espécie Philodryas olfersii (Dipsadidae). (Desenho: Washington L. S. Vieira)."
       />
@@ -106,7 +106,7 @@ export default function HowToIdentify() {
         ajudar a identificar o gênero da espécie.
       </p>
       <Figure
-        src={`${IMG}/caudas-viperidae.jpg`}
+        src={`${IMG}/caudas-viperidae.webp`}
         alt="Desenho das caudas de jararaca, surucucu e cascavel"
         caption="Caudas dos gêneros da família Viperidae. À esquerda cauda do gênero Bothrops (Jararacas), terminando em escamas finamente divididas. Ao centro cauda do gênero Lachesis (Surucucus), com escamas finamente divididas e presença de espinho caudal na extremidade. À direita cauda do gênero Crotalus (Cascavéis) evidenciando a presença de crepitáculo (guizo). (Desenhos: Washington L. S. Vieira)."
       />
@@ -116,7 +116,7 @@ export default function HowToIdentify() {
         encontradas na Paraíba
       </h2>
       <Figure
-        src={`${IMG}/corais-comparacao-cabecas.jpg`}
+        src={`${IMG}/corais-comparacao-cabecas.webp`}
         alt="Vistas dorsal, lateral e ventral das três corais verdadeiras"
         caption="Vistas dorsal, lateral e ventral das espécies de Corais Verdadeiras. Letra A e B - Micrurus potyguara. Letras C e D - Micrurus ibiboboca. Letras E e F - Micrurus bonita. (Desenhos: Washington L. S. Vieira)"
       />
@@ -136,12 +136,12 @@ export default function HowToIdentify() {
       </p>
       <div className="figure-pair">
         <Figure
-          src={`${IMG}/coral-x-falsa-cabecas-a.jpg`}
+          src={`${IMG}/coral-x-falsa-cabecas-a.webp`}
           alt="Cabeça de coral verdadeira"
           caption="A"
         />
         <Figure
-          src={`${IMG}/coral-x-falsa-cabecas-b.jpg`}
+          src={`${IMG}/coral-x-falsa-cabecas-b.webp`}
           alt="Cabeça de falsa coral"
           caption="B"
         />
@@ -163,11 +163,11 @@ export default function HowToIdentify() {
       </p>
       <div className="figure-pair">
         <Figure
-          src={`${IMG}/coral-x-falsa-corpo-a.jpg`}
+          src={`${IMG}/coral-x-falsa-corpo-a.webp`}
           alt="Corpo de coral verdadeira"
           caption="A"
         />
-        <Figure src={`${IMG}/coral-x-falsa-corpo-b.jpg`} alt="Corpo de falsa coral" caption="B" />
+        <Figure src={`${IMG}/coral-x-falsa-corpo-b.webp`} alt="Corpo de falsa coral" caption="B" />
       </div>
       <p className="photo-credit">
         Comparação do aspecto geral do corpo entre uma Coral Verdadeira (Micrurus potyguara) e uma
@@ -180,9 +180,9 @@ export default function HowToIdentify() {
         Oxyrhopus, baseado em exemplares vivos.
       </p>
       <div className="figure-pair">
-        <Figure src={`${IMG}/coral-x-falsa-vivas-a.jpg`} alt="Micrurus bonita viva" caption="A" />
+        <Figure src={`${IMG}/coral-x-falsa-vivas-a.webp`} alt="Micrurus bonita viva" caption="A" />
         <Figure
-          src={`${IMG}/coral-x-falsa-vivas-b.jpg`}
+          src={`${IMG}/coral-x-falsa-vivas-b.webp`}
           alt="Oxyrhopus trigeminus viva"
           caption="B"
         />
