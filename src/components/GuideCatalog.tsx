@@ -114,5 +114,5 @@ export default function GuideCatalog({
   const others = species.filter((s) => !placed.has(s.id))
   if (others.length > 0) nodes.push(<Grid species={others} key="others" />)
   if (nodes.length === 0) return <p className="center-note">Nenhuma espécie encontrada.</p>
-  return <>{nodes}</>
+  return <div className="catalog-list">{nodes}</div>
 }

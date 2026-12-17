@@ -3,6 +3,13 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento
 [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.5.1] - 2026-12-19
+
+### Corrigido
+
+- Catálogo do Explorar: títulos de família e gênero ficavam encostados nas laterais da tela; agora
+  seguem a mesma margem dos cartões de espécie.
+
 ## [1.5.0] - 2026-12-19
 
 Guia reestruturado para seguir o documento seção por seção.

@@ -1401,3 +1401,10 @@ textarea.input {
   color: var(--vermelho);
   text-decoration: none;
 }
+
+/* Títulos do catálogo alinhados às margens dos cartões */
+.catalog-list > h2,
+.catalog-list > h3,
+.catalog-list > p {
+  padding: 0 1.1rem;
+}
