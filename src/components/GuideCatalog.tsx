@@ -1,8 +1,19 @@
 import { Link } from 'react-router-dom'
-import { CATALOG_ENTRIES } from '../content/guide'
+import { GUIDE_SECTIONS } from '../content/guide'
 import { speciesThumb } from '../lib/images'
 import type { SpeciesCard } from '../lib/queries'
 import SpeciesStamp from './SpeciesStamp'
+
+/** Seções do guia que descrevem espécies (as demais são texto corrido). */
+const SPECIES_SECTIONS = [
+  'importancia-medica',
+  'elapidae',
+  'corais-falsas-corais',
+  'outras-especies',
+]
+
+/** Espécies do catálogo que o guia cita sem título próprio: entram antes da espécie indicada. */
+const INSERT_BEFORE: Record<string, string[]> = { 'Oxyrhopus guibei': ['Oxyrhopus trigeminus'] }
 
 function Card({ species }: { species: SpeciesCard }) {
   return (
@@ -37,9 +48,9 @@ function Grid({ species }: { species: SpeciesCard[] }) {
 }
 
 /**
- * Catálogo de espécies. Sem busca, segue a organização do guia (família, gênero e textos de
- * abertura); com busca, mostra só as espécies encontradas. Espécies cadastradas depois, que não
- * constam no guia, aparecem ao final.
+ * Catálogo de espécies. Sem busca, segue a organização do guia (família e gênero); com busca,
+ * mostra só as espécies encontradas. Espécies cadastradas depois, que não constam no guia,
+ * aparecem ao final.
  */
 export default function GuideCatalog({
   species,
@@ -64,42 +75,41 @@ export default function GuideCatalog({
   const placed = new Set<string>()
   const nodes: React.ReactNode[] = []
   let row: SpeciesCard[] = []
-  const flushRow = (key: number) => {
+  const flushRow = (key: string) => {
     if (row.length > 0) nodes.push(<Grid species={row} key={`row-${key}`} />)
     row = []
   }
+  const place = (scientificName: string) => {
+    const match = bySciName.get(scientificName)
+    if (match && !placed.has(match.id)) {
+      row.push(match)
+      placed.add(match.id)
+    }
+  }
 
-  CATALOG_ENTRIES.forEach((entry, index) => {
-    if (entry.type === 'species') {
-      const match = bySciName.get(entry.scientificName)
-      if (match) {
-        row.push(match)
-        placed.add(match.id)
+  for (const section of GUIDE_SECTIONS.filter((s) => SPECIES_SECTIONS.includes(s.slug))) {
+    section.blocks.forEach((block, index) => {
+      const key = `${section.slug}-${index}`
+      if (block.type === 'species') {
+        INSERT_BEFORE[block.scientificName]?.forEach(place)
+        place(block.scientificName)
+      } else if (block.type === 'title' || block.type === 'family' || block.type === 'genus') {
+        flushRow(key)
+        nodes.push(
+          block.type === 'genus' ? (
+            <h3 className="guide-heading-2" key={key}>
+              {block.text}
+            </h3>
+          ) : (
+            <h2 className="guide-heading-1" key={key}>
+              {block.text}
+            </h2>
+          ),
+        )
       }
-      return
-    }
-    flushRow(index)
-    if (entry.type === 'heading') {
-      nodes.push(
-        entry.level === 1 ? (
-          <h2 className="guide-heading-1" key={index}>
-            {entry.text}
-          </h2>
-        ) : (
-          <h3 className="guide-heading-2" key={index}>
-            {entry.text}
-          </h3>
-        ),
-      )
-    } else {
-      nodes.push(
-        <p className="guide-text" key={index}>
-          {entry.text}
-        </p>,
-      )
-    }
-  })
-  flushRow(CATALOG_ENTRIES.length)
+    })
+    flushRow(section.slug)
+  }
 
   const others = species.filter((s) => !placed.has(s.id))
   if (others.length > 0) nodes.push(<Grid species={others} key="others" />)

@@ -3,6 +3,38 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento
 [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.5.0] - 2026-12-19
+
+Guia reestruturado para seguir o documento seção por seção.
+
+### Adicionado
+
+- **Guia** (`/guia`): índice e uma tela por seção do documento, na ordem original e com as mesmas
+  figuras, legendas e mapas:
+  1. Como saber se uma cobra é peçonhenta? (inclui o desenho de narina, olho e fosseta loreal)
+  2. Serpentes de Importância Médica no Estado da Paraíba (família Viperidae, com cada espécie,
+     suas fotos e o mapa de registros)
+  3. Caudas dos gêneros da família Viperidae
+  4. Família Elapidae (Corais Verdadeiras), com a comparação das cabeças
+  5. Diferenciação entre Corais Verdadeiras e Falsas Corais
+  6. Outras Espécies de importância Médica
+  7. Como Evitar Acidentes Ofídicos e o que fazer em caso de acidente (picada)
+- Títulos de espécie no guia abrem a página de registros da espécie.
+- `tools/generate-guide.py` gera `src/content/guide.ts` a partir do documento (.docx).
+
+### Alterado
+
+- Navegação: Início, Guia, Registrar, Explorar e Perfil. "Socorros" passou para o cabeçalho, visível
+  em todas as telas, e abre a última seção do guia (com o botão do SAMU).
+- `/como-identificar`, `/o-que-fazer` e `/primeiros-socorros` redirecionam para as seções
+  correspondentes do guia.
+- O catálogo do Explorar usa os títulos de família e gênero do documento.
+
+### Removido
+
+- Páginas `HowToIdentify`, `WhatToDo` e `FirstAid` (substituídas pelo guia) e o conjunto de ícones
+  de primeiros socorros.
+
 ## [1.4.0] - 2026-12-19
 
 Conteúdo literal do guia técnico "É uma Cobra Peçonhenta?".

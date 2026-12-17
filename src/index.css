@@ -1329,3 +1329,75 @@ textarea.input {
   font-size: 0.75rem;
   color: var(--cinza-fraco);
 }
+
+/* ── Guia ────────────────────────────────────────────────────────────── */
+.header-sos {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--vermelho);
+  text-decoration: none;
+}
+.guide-toc {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.guide-toc-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 1rem;
+  color: var(--preto);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  background: var(--branco);
+  border: 1px solid var(--cinza-linha);
+  border-radius: var(--radius-md);
+  box-shadow: var(--sombra);
+}
+.guide-toc-number {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: var(--branco);
+  background: var(--vermelho);
+  border-radius: 50%;
+}
+.guide-heading-3 {
+  margin: 1.4rem 0 0.4rem;
+  font-size: 1rem;
+}
+.guide-species-link {
+  color: inherit;
+  text-decoration: none;
+}
+.guide-section p {
+  margin: 0 0 0.8rem;
+}
+.guide-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cinza-linha);
+}
+.guide-pager a {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  max-width: 48%;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--vermelho);
+  text-decoration: none;
+}

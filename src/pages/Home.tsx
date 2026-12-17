@@ -61,8 +61,8 @@ export default function Home() {
           <Link to="/explorar" className="hero-secondary-link" style={{ marginBottom: '0.9rem' }}>
             <Compass size={14} /> Explorar catálogo de espécies
           </Link>
-          <Link to="/o-que-fazer" className="hero-secondary-link">
-            <ShieldAlert size={14} /> O que fazer ao ver uma cobra?
+          <Link to="/guia/identificacao" className="hero-secondary-link">
+            <BookOpen size={14} /> Como saber se uma cobra é peçonhenta?
           </Link>
         </div>
       </div>
@@ -101,12 +101,12 @@ export default function Home() {
           <span className="home-quick-action-label">Registrar</span>
         </Link>
         <Link
-          to="/o-que-fazer"
+          to="/guia"
           className="btn btn-secondary home-quick-action home-quick-action-secondary"
         >
-          <ShieldAlert size={20} color="var(--vermelho)" />
+          <BookOpen size={20} color="var(--vermelho)" />
           <span className="home-quick-action-label" style={{ color: 'var(--preto)' }}>
-            O que fazer
+            Guia
           </span>
         </Link>
       </div>
@@ -203,8 +203,8 @@ export default function Home() {
         <Link to="/mapa" className="btn btn-secondary rounded-md">
           <MapPinned size={16} /> Mapa
         </Link>
-        <Link to="/primeiros-socorros" className="btn btn-secondary rounded-md">
-          <BookOpen size={16} /> Socorros
+        <Link to="/guia/como-evitar-acidentes" className="btn btn-secondary rounded-md">
+          <ShieldAlert size={16} /> Socorros
         </Link>
       </div>
     </div>

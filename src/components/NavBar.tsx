@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { House, Compass, Cross, Plus, User } from 'lucide-react'
+import { House, Compass, BookOpen, Plus, User } from 'lucide-react'
 export default function NavBar() {
   return (
     <nav className="bottom-nav">
@@ -9,11 +9,11 @@ export default function NavBar() {
         </span>
         Início
       </NavLink>
-      <NavLink to="/explorar" className={({ isActive }) => (isActive ? 'active' : '')}>
+      <NavLink to="/guia" className={({ isActive }) => (isActive ? 'active' : '')}>
         <span className="nav-icon-pill">
-          <Compass className="nav-icon" strokeWidth={1.8} />
+          <BookOpen className="nav-icon" strokeWidth={1.8} />
         </span>
-        Explorar
+        Guia
       </NavLink>
       <NavLink
         to="/registrar"
@@ -24,11 +24,11 @@ export default function NavBar() {
         </span>
         <span className="sr-only">Registrar avistamento</span>
       </NavLink>
-      <NavLink to="/primeiros-socorros" className={({ isActive }) => (isActive ? 'active' : '')}>
+      <NavLink to="/explorar" className={({ isActive }) => (isActive ? 'active' : '')}>
         <span className="nav-icon-pill">
-          <Cross className="nav-icon" strokeWidth={1.8} />
+          <Compass className="nav-icon" strokeWidth={1.8} />
         </span>
-        Socorros
+        Explorar
       </NavLink>
       <NavLink to="/perfil" className={({ isActive }) => (isActive ? 'active' : '')}>
         <span className="nav-icon-pill">

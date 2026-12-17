@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react'
-import { Routes, Route, Link, useLocation } from 'react-router-dom'
+import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
 import { ShieldAlert, WifiOff } from 'lucide-react'
 import { useAuth } from './context/useAuth'
 import { useOnlineStatus } from './lib/useOnlineStatus'
@@ -7,9 +7,8 @@ import NavBar from './components/NavBar'
 import ProtectedRoute from './components/ProtectedRoute'
 import Home from './pages/Home'
 import Explore from './pages/Explore'
-import WhatToDo from './pages/WhatToDo'
-import HowToIdentify from './pages/HowToIdentify'
-import FirstAid from './pages/FirstAid'
+import Guide from './pages/Guide'
+import GuideSection from './pages/GuideSection'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import NotFound from './pages/NotFound'
@@ -21,6 +20,9 @@ const RecordDetail = lazy(() => import('./pages/RecordDetail'))
 const SpeciesManagement = lazy(() => import('./pages/SpeciesManagement'))
 const Admin = lazy(() => import('./pages/Admin'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
+/** Última seção do guia: como evitar acidentes e o que fazer em caso de picada. */
+const CARE_PATH = '/guia/como-evitar-acidentes'
+
 export default function App() {
   const { isAuthenticated, loading } = useAuth()
   const location = useLocation()
@@ -68,8 +70,8 @@ export default function App() {
             É uma cobra venenosa?
           </Link>
           <div className="flex-1" />
-          <Link to="/o-que-fazer" title="O que fazer?" className="text-muted">
-            <ShieldAlert size={20} />
+          <Link to={CARE_PATH} className="header-sos" aria-label="Socorros">
+            <ShieldAlert size={18} /> Socorros
           </Link>
           {!isAuthenticated && (
             <Link
@@ -98,9 +100,14 @@ export default function App() {
             <Route path="/explorar/especie/:id" element={<SpeciesDetail />} />
             <Route path="/mapa" element={<MapPage />} />
             <Route path="/registro/:id" element={<RecordDetail />} />
-            <Route path="/o-que-fazer" element={<WhatToDo />} />
-            <Route path="/como-identificar" element={<HowToIdentify />} />
-            <Route path="/primeiros-socorros" element={<FirstAid />} />
+            <Route path="/guia" element={<Guide />} />
+            <Route path="/guia/:slug" element={<GuideSection />} />
+            <Route
+              path="/como-identificar"
+              element={<Navigate to="/guia/identificacao" replace />}
+            />
+            <Route path="/o-que-fazer" element={<Navigate to={CARE_PATH} replace />} />
+            <Route path="/primeiros-socorros" element={<Navigate to={CARE_PATH} replace />} />
             <Route path="/entrar" element={<Login />} />
             <Route path="/cadastrar" element={<Signup />} />
             <Route

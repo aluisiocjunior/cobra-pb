@@ -41,7 +41,7 @@ Requer Node 20 ou superior.
 src/
   components/     Componentes reutilizáveis (NavBar, PhotoUploader, SpeciesStamp…)
   context/        Autenticação: auth-context.ts, AuthContext.tsx (provider), useAuth.ts
-  content/        Conteúdo do guia técnico transcrito do documento (guide.ts)
+  content/        Conteúdo do guia técnico transcrito do documento (guide.ts, gerado)
   lib/            Cliente Supabase, consultas (queries.ts), useFetch, tipos, formatação, push
   pages/          Uma rota por arquivo; subpastas agrupam as partes de cada tela:
                   admin/ (abas do painel), profile/, register/ (assistente) e species-admin/
@@ -50,6 +50,19 @@ middleware.ts     Edge Middleware: meta tags Open Graph para bots em /registro/:
 supabase/
   functions/      Edge Functions versionadas (notificações push e exclusão de conta)
 ```
+
+## Guia técnico
+
+O conteúdo do guia vem de um documento Word e é gerado, não digitado:
+
+```bash
+pip install lxml pillow
+python3 tools/generate-guide.py caminho/do/guia.docx
+npx prettier --write src/content/guide.ts
+```
+
+O script preserva texto, ordem, títulos e legendas e associa cada imagem do documento ao arquivo
+publicado em `public/species` ou `public/identificacao`.
 
 ## Domínio
 
