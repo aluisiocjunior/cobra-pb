@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { Search, MapPinned, Filter } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
+import { Search, Filter } from 'lucide-react'
 import { fetchCatalog, fetchRecentSightings } from '../lib/queries'
 import { useFetch } from '../lib/useFetch'
 import { useLoadMore } from '../lib/useLoadMore'
 import LoadMoreButton from '../components/LoadMoreButton'
 import GuideCatalog from '../components/GuideCatalog'
+import ExploreTabs from '../components/ExploreTabs'
 import { useSightingFilters } from '../lib/useSightingFilters'
 import SightingFilterPanel from '../components/SightingFilterPanel'
 import SightingListItem from '../components/SightingListItem'
@@ -13,7 +14,7 @@ import SightingListItem from '../components/SightingListItem'
 const PAGE_SIZE = 30
 
 export default function Explore() {
-  const [params, setParams] = useSearchParams()
+  const [params] = useSearchParams()
   const tab = params.get('tab') === 'registros' ? 'registros' : 'catalogo'
 
   const [query, setQuery] = useState('')
@@ -33,20 +34,7 @@ export default function Explore() {
         <h1>Explorar</h1>
       </div>
 
-      <div className="tab-row">
-        <button
-          className={tab === 'catalogo' ? 'active' : ''}
-          onClick={() => setParams({ tab: 'catalogo' })}
-        >
-          Catálogo
-        </button>
-        <button
-          className={tab === 'registros' ? 'active' : ''}
-          onClick={() => setParams({ tab: 'registros' })}
-        >
-          Registros
-        </button>
-      </div>
+      <ExploreTabs />
 
       <div style={{ padding: '0.8rem 1.1rem' }}>
         {tab === 'catalogo' ? (
@@ -76,10 +64,6 @@ export default function Explore() {
             {showFilters && <SightingFilterPanel f={f} onClose={() => setShowFilters(false)} />}
           </>
         )}
-
-        <Link to="/mapa" className="btn btn-outline btn-sm btn-auto rounded">
-          <MapPinned size={14} /> Ver no mapa
-        </Link>
       </div>
 
       {loading && <p className="center-note">Carregando…</p>}

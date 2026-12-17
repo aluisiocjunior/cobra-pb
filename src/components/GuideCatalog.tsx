@@ -1,8 +1,6 @@
-import { Link } from 'react-router-dom'
 import { GUIDE_SECTIONS } from '../content/guide'
-import { speciesThumb } from '../lib/images'
 import type { SpeciesCard } from '../lib/queries'
-import SpeciesStamp from './SpeciesStamp'
+import SpeciesCardLink from './SpeciesCardLink'
 
 /** Seções do guia que descrevem espécies (as demais são texto corrido). */
 const SPECIES_SECTIONS = [
@@ -15,33 +13,11 @@ const SPECIES_SECTIONS = [
 /** Espécies do catálogo que o guia cita sem título próprio: entram antes da espécie indicada. */
 const INSERT_BEFORE: Record<string, string[]> = { 'Oxyrhopus guibei': ['Oxyrhopus trigeminus'] }
 
-function Card({ species }: { species: SpeciesCard }) {
-  return (
-    <Link to={`/explorar/especie/${species.id}`} className="species-card">
-      <div className="thumb">
-        {species.image_url && (
-          <img
-            src={speciesThumb(species.image_url) ?? undefined}
-            alt={species.common_name}
-            loading="lazy"
-            decoding="async"
-          />
-        )}
-      </div>
-      <div className="body">
-        <div className="common">{species.common_name}</div>
-        <div className="sci">{species.scientific_name}</div>
-        <SpeciesStamp venomous={species.venomous} confirmed size="sm" />
-      </div>
-    </Link>
-  )
-}
-
 function Grid({ species }: { species: SpeciesCard[] }) {
   return (
     <div className="species-grid">
       {species.map((s) => (
-        <Card species={s} key={s.id} />
+        <SpeciesCardLink species={s} key={s.id} />
       ))}
     </div>
   )

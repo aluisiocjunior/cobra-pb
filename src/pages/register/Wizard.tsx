@@ -5,17 +5,9 @@ import { fetchMunicipioNames, fetchSpeciesOptions } from '../../lib/queries'
 import { useFetch } from '../../lib/useFetch'
 import { useAuth } from '../../context/useAuth'
 import type { PendingMedia } from '../../components/PhotoUploader'
-import { STEPS, canAdvance, type SightingForm } from './form'
+import { STEPS, missingForStep, type SightingForm } from './form'
 import { saveSighting } from './saveSighting'
-import {
-  AnimalStep,
-  ConditionStep,
-  EnvironmentStep,
-  MediaStep,
-  PlaceStep,
-  ReviewStep,
-  WhenStep,
-} from './steps'
+import { AnimalStep, MediaStep, PlaceStep, ReviewStep } from './steps'
 
 interface Props {
   initialForm: SightingForm
@@ -50,6 +42,7 @@ export default function Wizard({
   const update = (patch: Partial<SightingForm>) => setForm((current) => ({ ...current, ...patch }))
   const suggestedName = species.find((s) => s.id === form.suggestedSpeciesId)?.common_name ?? ''
   const isLast = step === STEPS.length - 1
+  const missing = missingForStep(step, form)
 
   async function submit() {
     if (!session) return
@@ -121,13 +114,10 @@ export default function Wizard({
         </p>
       </div>
       <div className="page">
-        {step === 0 && <AnimalStep form={form} onChange={update} species={species} />}
+        {step === 0 && <MediaStep media={media} onChange={setMedia} />}
         {step === 1 && <PlaceStep form={form} onChange={update} municipios={municipios} />}
-        {step === 2 && <WhenStep form={form} onChange={update} />}
-        {step === 3 && <EnvironmentStep form={form} onChange={update} />}
-        {step === 4 && <ConditionStep form={form} onChange={update} />}
-        {step === 5 && <MediaStep media={media} onChange={setMedia} />}
-        {step === 6 && (
+        {step === 2 && <AnimalStep form={form} onChange={update} species={species} />}
+        {step === 3 && (
           <ReviewStep
             form={form}
             onChange={update}
@@ -136,6 +126,7 @@ export default function Wizard({
             error={error}
           />
         )}
+        {missing && <p className="hint wizard-missing">{missing}</p>}
         <div className="wizard-nav">
           {step > 0 && (
             <button
@@ -158,7 +149,7 @@ export default function Wizard({
             <button
               className="btn btn-primary rounded-full"
               onClick={() => setStep((s) => s + 1)}
-              disabled={!canAdvance(step, form)}
+              disabled={missing !== null}
             >
               Avançar <ChevronRight size={16} />
             </button>

@@ -1,6 +1,6 @@
 import type { AnimalCondition, Behavior, SightingStatus } from '../../lib/types'
 
-export const STEPS = ['Animal', 'Local', 'Quando', 'Ambiente', 'Condição', 'Mídia', 'Revisão']
+export const STEPS = ['Foto', 'Local', 'Animal', 'Revisão']
 
 /** Valores do formulário de avistamento (cada campo de texto usa '' quando vazio). */
 export interface SightingForm {
@@ -132,16 +132,17 @@ export function sightingPayload(form: SightingForm, suggestedName: string, hasVi
   }
 }
 
-/** Etapas 0 a 2 têm campos obrigatórios; as demais são opcionais. */
-export function canAdvance(step: number, form: SightingForm): boolean {
-  switch (step) {
-    case 0:
-      return form.unknownSpecies || !!form.suggestedSpeciesId
-    case 1:
-      return form.municipio.trim().length > 0 && form.latitude != null && form.longitude != null
-    case 2:
-      return !!form.date
-    default:
-      return true
+/** O que falta para avançar na etapa, ou null quando já pode avançar. */
+export function missingForStep(step: number, form: SightingForm): string | null {
+  if (step === 1) {
+    if (!form.municipio.trim()) return 'Selecione o município.'
+    if (form.latitude == null || form.longitude == null) {
+      return 'Marque o local no mapa ou use o GPS do aparelho.'
+    }
+    if (!form.date) return 'Informe a data do avistamento.'
   }
+  if (step === 2 && !form.unknownSpecies && !form.suggestedSpeciesId) {
+    return 'Escolha a espécie ou marque "Não sei identificar".'
+  }
+  return null
 }

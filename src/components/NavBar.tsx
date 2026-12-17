@@ -1,6 +1,7 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { House, Compass, BookOpen, Plus, User } from 'lucide-react'
 export default function NavBar() {
+  const { pathname } = useLocation()
   return (
     <nav className="bottom-nav">
       <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
@@ -24,7 +25,10 @@ export default function NavBar() {
         </span>
         <span className="sr-only">Registrar avistamento</span>
       </NavLink>
-      <NavLink to="/explorar" className={({ isActive }) => (isActive ? 'active' : '')}>
+      <NavLink
+        to="/explorar"
+        className={({ isActive }) => (isActive || pathname === '/mapa' ? 'active' : '')}
+      >
         <span className="nav-icon-pill">
           <Compass className="nav-icon" strokeWidth={1.8} />
         </span>

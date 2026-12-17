@@ -55,7 +55,7 @@ export default function SpeciesDetail() {
         </div>
         {species.photo_caption && <p className="photo-caption">{species.photo_caption}</p>}
         <Link to="/explorar" className="back-pill">
-          ← Catálogo
+          ← Espécies
         </Link>
       </div>
       <div className="page">

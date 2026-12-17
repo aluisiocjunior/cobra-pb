@@ -1,20 +1,27 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ShieldAlert, MapPinned, BookOpen, ChevronRight, Compass, Filter } from 'lucide-react'
-import { fetchRecentSightings, fetchStats } from '../lib/queries'
+import { ShieldAlert, MapPinned, BookOpen, ChevronRight, Filter } from 'lucide-react'
+import { fetchCatalog, fetchRecentSightings, fetchStats } from '../lib/queries'
 import { useFetch } from '../lib/useFetch'
+import Landing from './Landing'
 import { useLoadMore } from '../lib/useLoadMore'
 import LoadMoreButton from '../components/LoadMoreButton'
 import { useAuth } from '../context/useAuth'
 import { useSightingFilters } from '../lib/useSightingFilters'
-import SpeciesStamp from '../components/SpeciesStamp'
+import SpeciesCardLink from '../components/SpeciesCardLink'
 import InstallBanner from '../components/InstallBanner'
 import SightingFilterPanel from '../components/SightingFilterPanel'
 import SightingListItem from '../components/SightingListItem'
-import { formatSightingDateTime } from '../lib/format'
 
-const HERO_COVER = '/images/hero-cover.webp'
 const PAGE_SIZE = 30
+
+/** Espécies que o guia destaca como as mais comuns ou de maior porte na Paraíba. */
+const FEATURED_SPECIES = [
+  'Bothrops erythromelas',
+  'Crotalus durissus',
+  'Micrurus bonita',
+  'Bothrops leucurus',
+]
 
 export default function Home() {
   const { isAuthenticated, loading: authLoading } = useAuth()
@@ -33,43 +40,22 @@ export default function Home() {
     () => (isAuthenticated ? fetchStats() : Promise.resolve(null)),
     `stats:${isAuthenticated}`,
   )
+  const { data: catalog = [] } = useFetch(
+    () => (isAuthenticated ? fetchCatalog() : Promise.resolve([])),
+    `catalog:${isAuthenticated}`,
+  )
   const loading = isAuthenticated && recentLoading
 
   const f = useSightingFilters(recent)
 
   if (authLoading) return null
 
-  /* ── LANDING (visitante não autenticado) ── */
-  if (!isAuthenticated)
-    return (
-      <div className="hero-landing">
-        <div className="hero-cover-wrap">
-          <img
-            src={HERO_COVER}
-            alt="É uma cobra venenosa? Saiba identificar cobras peçonhentas e opções de primeiros socorros."
-            className="hero-cover-img"
-            width={972}
-            height={1742}
-            fetchPriority="high"
-          />
-          <Link to="/entrar" className="hero-cover-cta" aria-label="Entrar" />
-        </div>
-        <div className="hero-below">
-          <p className="hero-signup">
-            Não tem conta? <Link to="/cadastrar">Cadastre-se gratuitamente</Link>
-          </p>
-          <Link to="/explorar" className="hero-secondary-link" style={{ marginBottom: '0.9rem' }}>
-            <Compass size={14} /> Explorar catálogo de espécies
-          </Link>
-          <Link to="/guia/identificacao" className="hero-secondary-link">
-            <BookOpen size={14} /> Como saber se uma cobra é peçonhenta?
-          </Link>
-        </div>
-      </div>
-    )
+  if (!isAuthenticated) return <Landing />
 
   /* ── DASHBOARD (autenticado) ── */
-  const featured = f.filtered.slice(0, 4)
+  const featured = FEATURED_SPECIES.flatMap((name) =>
+    catalog.filter((c) => c.scientific_name === name),
+  )
   return (
     <div style={{ paddingBottom: '1rem' }}>
       <div className="home-hero-banner">
@@ -112,50 +98,15 @@ export default function Home() {
       </div>
       <div className="section-title">
         <h2>Espécies em destaque</h2>
-        <Link to="/explorar?tab=registros">
-          ver todos <ChevronRight size={12} style={{ verticalAlign: '-2px' }} />
+        <Link to="/explorar">
+          ver todas <ChevronRight size={12} className="icon-inline" />
         </Link>
       </div>
-      {loading ? (
-        <p className="center-note">Carregando…</p>
-      ) : (
-        <div className="species-grid" style={{ marginBottom: '1.4rem' }}>
-          {featured.map((r) => (
-            <Link to={`/registro/${r.id}`} className="species-card" key={r.id}>
-              <div className="thumb">
-                {r.primary_photo_url && (
-                  <img src={r.primary_photo_url} alt={r.species_display_name ?? ''} />
-                )}
-              </div>
-              <div className="body">
-                <div className="common">
-                  {r.species_display_name ?? r.reported_name ?? 'Não identificada'}
-                </div>
-                <div className="sci" style={{ fontStyle: 'normal' }}>
-                  {[
-                    r.municipio ?? '—',
-                    formatSightingDateTime(r.observation_date, r.observation_time),
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </div>
-                <SpeciesStamp
-                  venomous={r.venomous_display}
-                  confirmed={r.identification_confirmed}
-                  size="sm"
-                />
-              </div>
-            </Link>
-          ))}
-          {featured.length === 0 && (
-            <p className="center-note" style={{ gridColumn: '1/-1' }}>
-              {recent.length === 0
-                ? 'Ainda não há registros aprovados.'
-                : 'Nenhum registro corresponde aos filtros selecionados.'}
-            </p>
-          )}
-        </div>
-      )}
+      <div className="species-grid mb-lg">
+        {featured.map((species) => (
+          <SpeciesCardLink species={species} key={species.id} />
+        ))}
+      </div>
       <div className="section-title">
         <h2>Registros recentes</h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>

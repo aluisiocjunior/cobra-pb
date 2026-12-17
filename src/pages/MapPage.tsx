@@ -7,6 +7,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
 import { Filter, X } from 'lucide-react'
 import { fetchMapSightings, fetchMunicipioNames, fetchSpeciesOptions } from '../lib/queries'
 import { useFetch } from '../lib/useFetch'
+import ExploreTabs from '../components/ExploreTabs'
 import { SEASONS, VEGETATION_TYPES } from '../lib/options'
 import type { SightingMapPoint } from '../lib/queries'
 
@@ -113,6 +114,7 @@ export default function MapPage() {
 
   return (
     <div>
+      <ExploreTabs />
       <div
         className="page-header"
         style={{

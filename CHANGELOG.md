@@ -3,6 +3,23 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento
 [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.6.0] - 2026-12-19
+
+Navegação e primeiros contatos mais claros.
+
+### Alterado
+
+- **Capa do visitante** reconstruída em HTML: foto da cascavel do guia, título e descrição em texto
+  real, ação principal "Como saber se uma cobra é peçonhenta?", atalhos para Socorros e Espécies,
+  botão SAMU 192 e acesso a Entrar/Cadastrar. Removida a imagem antiga, que prometia identificar a
+  cobra por foto, o que o app não faz.
+- **Início:** "Espécies em destaque" agora mostra espécies do catálogo (a imagem de cada uma
+  abre a página da espécie), sem repetir os registros que aparecem logo abaixo.
+- **Explorar** com três abas: Espécies, Registros e Mapa (o mapa deixou de ser um botão isolado).
+- **Cadastro de avistamento** reduzido de 7 para 4 etapas (Foto, Local, Animal, Revisão), com
+  detalhes opcionais recolhidos e mensagem que informa o que falta preencher para avançar.
+- Indicador de etapas: as etapas concluídas voltaram a ser visíveis.
+
 ## [1.5.1] - 2026-12-19
 
 ### Corrigido

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { CircleHelp } from 'lucide-react'
 import ChoiceChips from '../../components/ChoiceChips'
 import Field from '../../components/Field'
@@ -45,6 +46,109 @@ function Chips({
   )
 }
 
+/** Campos opcionais recolhidos, para não alongar o formulário. */
+function OptionalDetails({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="optional-details">
+      <summary>{title}</summary>
+      {children}
+    </details>
+  )
+}
+
+export function MediaStep({
+  media,
+  onChange,
+}: {
+  media: PendingMedia[]
+  onChange: (media: PendingMedia[]) => void
+}) {
+  return (
+    <>
+      <Field label="Fotos e vídeos">
+        <PhotoUploader items={media} onChange={onChange} />
+      </Field>
+      <p className="hint">
+        <CircleHelp size={12} className="icon-inline" /> Fotos ajudam os especialistas a confirmar a
+        espécie. Tire-as só se for seguro e sem se aproximar do animal.
+      </p>
+    </>
+  )
+}
+
+export function PlaceStep({ form, onChange, municipios }: StepProps & { municipios: string[] }) {
+  return (
+    <>
+      <Field label="Município *">
+        <select
+          className="input"
+          value={form.municipio}
+          onChange={(e) => onChange({ municipio: e.target.value })}
+        >
+          <option value="">Selecione o município…</option>
+          {municipios.map((m) => (
+            <option key={m} value={m}>
+              {m}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field label="Localização no mapa *">
+        <LocationPicker
+          latitude={form.latitude}
+          longitude={form.longitude}
+          accuracy={form.accuracyM}
+          onChange={(latitude, longitude, accuracyM) =>
+            onChange({ latitude, longitude, accuracyM })
+          }
+        />
+      </Field>
+      <div className="grid-2">
+        <Field label="Data *">
+          <input
+            type="date"
+            className="input"
+            value={form.date}
+            max={today()}
+            onChange={(e) => onChange({ date: e.target.value })}
+          />
+        </Field>
+        <Field label="Horário">
+          <input
+            type="time"
+            className="input"
+            value={form.time}
+            onChange={(e) => onChange({ time: e.target.value })}
+          />
+        </Field>
+      </div>
+      <OptionalDetails title="Mais detalhes do local (opcional)">
+        <Field label="Localidade">
+          <input
+            className="input"
+            value={form.localidade}
+            onChange={(e) => onChange({ localidade: e.target.value })}
+          />
+        </Field>
+        <Field label="Local específico">
+          <input
+            className="input"
+            value={form.specificPlace}
+            onChange={(e) => onChange({ specificPlace: e.target.value })}
+          />
+        </Field>
+        <Field label="Tipo de ambiente">
+          <Chips
+            values={LOCATION_TYPES}
+            value={form.locationType}
+            onChange={(locationType) => onChange({ locationType })}
+          />
+        </Field>
+      </OptionalDetails>
+    </>
+  )
+}
+
 export function AnimalStep({ form, onChange, species }: StepProps & { species: SpeciesOption[] }) {
   return (
     <>
@@ -63,7 +167,8 @@ export function AnimalStep({ form, onChange, species }: StepProps & { species: S
           ))}
         </select>
         <p className="hint">
-          <CircleHelp size={12} className="icon-inline" /> Sugestão apenas.
+          <CircleHelp size={12} className="icon-inline" /> Sugestão apenas: a identificação oficial
+          é feita por moderadores e especialistas.
         </p>
       </Field>
       <div className="field">
@@ -91,151 +196,25 @@ export function AnimalStep({ form, onChange, species }: StepProps & { species: S
           />
         </Field>
       )}
+      <OptionalDetails title="Estado do animal (opcional)">
+        <Field label="Condição do animal">
+          <Chips
+            values={ANIMAL_CONDITIONS}
+            labels={ANIMAL_CONDITION_LABELS}
+            value={form.condition}
+            onChange={(condition) => onChange({ condition: condition as AnimalCondition | '' })}
+          />
+        </Field>
+        <Field label="Comportamento">
+          <Chips
+            values={BEHAVIORS}
+            labels={BEHAVIOR_LABELS}
+            value={form.behavior}
+            onChange={(behavior) => onChange({ behavior: behavior as Behavior | '' })}
+          />
+        </Field>
+      </OptionalDetails>
     </>
-  )
-}
-
-export function PlaceStep({ form, onChange, municipios }: StepProps & { municipios: string[] }) {
-  return (
-    <>
-      <Field label="Município *">
-        <select
-          className="input"
-          value={form.municipio}
-          onChange={(e) => onChange({ municipio: e.target.value })}
-        >
-          <option value="">Selecione o município…</option>
-          {municipios.map((m) => (
-            <option key={m} value={m}>
-              {m}
-            </option>
-          ))}
-        </select>
-      </Field>
-      <Field label="Localidade">
-        <input
-          className="input"
-          value={form.localidade}
-          onChange={(e) => onChange({ localidade: e.target.value })}
-        />
-      </Field>
-      <Field label="Local específico">
-        <input
-          className="input"
-          value={form.specificPlace}
-          onChange={(e) => onChange({ specificPlace: e.target.value })}
-        />
-      </Field>
-      <Field label="Tipo de ambiente">
-        <Chips
-          values={LOCATION_TYPES}
-          value={form.locationType}
-          onChange={(locationType) => onChange({ locationType })}
-        />
-      </Field>
-      <Field label="Localização no mapa *">
-        <LocationPicker
-          latitude={form.latitude}
-          longitude={form.longitude}
-          accuracy={form.accuracyM}
-          onChange={(latitude, longitude, accuracyM) =>
-            onChange({ latitude, longitude, accuracyM })
-          }
-        />
-      </Field>
-    </>
-  )
-}
-
-export function WhenStep({ form, onChange }: StepProps) {
-  return (
-    <>
-      <Field label="Data *">
-        <input
-          type="date"
-          className="input"
-          value={form.date}
-          max={today()}
-          onChange={(e) => onChange({ date: e.target.value })}
-        />
-      </Field>
-      <Field label="Horário">
-        <input
-          type="time"
-          className="input"
-          value={form.time}
-          onChange={(e) => onChange({ time: e.target.value })}
-        />
-      </Field>
-    </>
-  )
-}
-
-export function EnvironmentStep({ form, onChange }: StepProps) {
-  return (
-    <>
-      <Field label="Vegetação">
-        <Chips
-          values={VEGETATION_TYPES}
-          value={form.vegetation}
-          onChange={(vegetation) => onChange({ vegetation })}
-        />
-      </Field>
-      <Field label="Estação">
-        <Chips values={SEASONS} value={form.season} onChange={(season) => onChange({ season })} />
-      </Field>
-      <Field label="Clima">
-        <Chips
-          values={WEATHER_CONDITIONS}
-          value={form.weather}
-          onChange={(weather) => onChange({ weather })}
-        />
-      </Field>
-      <Field label="Período">
-        <Chips
-          values={DAY_PERIODS}
-          value={form.dayPeriod}
-          onChange={(dayPeriod) => onChange({ dayPeriod })}
-        />
-      </Field>
-    </>
-  )
-}
-
-export function ConditionStep({ form, onChange }: StepProps) {
-  return (
-    <>
-      <Field label="Condição do animal">
-        <Chips
-          values={ANIMAL_CONDITIONS}
-          labels={ANIMAL_CONDITION_LABELS}
-          value={form.condition}
-          onChange={(condition) => onChange({ condition: condition as AnimalCondition | '' })}
-        />
-      </Field>
-      <Field label="Comportamento">
-        <Chips
-          values={BEHAVIORS}
-          labels={BEHAVIOR_LABELS}
-          value={form.behavior}
-          onChange={(behavior) => onChange({ behavior: behavior as Behavior | '' })}
-        />
-      </Field>
-    </>
-  )
-}
-
-export function MediaStep({
-  media,
-  onChange,
-}: {
-  media: PendingMedia[]
-  onChange: (media: PendingMedia[]) => void
-}) {
-  return (
-    <Field label="Fotos e vídeos">
-      <PhotoUploader items={media} onChange={onChange} />
-    </Field>
   )
 }
 
@@ -248,6 +227,13 @@ export function ReviewStep({
 }: StepProps & { speciesName: string; mediaCount: number; error: string | null }) {
   return (
     <>
+      <div className="banner banner-info review-summary">
+        Município: <strong>{form.municipio || '—'}</strong> · Data: <strong>{form.date}</strong>
+        <br />
+        Espécie: <strong>{form.unknownSpecies ? 'Não identificada' : speciesName || '—'}</strong>
+        <br />
+        Mídia: <strong>{mediaCount}</strong> arquivo(s)
+      </div>
       <Field label="Observações">
         <textarea
           className="input"
@@ -256,6 +242,32 @@ export function ReviewStep({
           placeholder="Informações adicionais…"
         />
       </Field>
+      <OptionalDetails title="Ambiente e clima (opcional)">
+        <Field label="Vegetação">
+          <Chips
+            values={VEGETATION_TYPES}
+            value={form.vegetation}
+            onChange={(vegetation) => onChange({ vegetation })}
+          />
+        </Field>
+        <Field label="Estação">
+          <Chips values={SEASONS} value={form.season} onChange={(season) => onChange({ season })} />
+        </Field>
+        <Field label="Clima">
+          <Chips
+            values={WEATHER_CONDITIONS}
+            value={form.weather}
+            onChange={(weather) => onChange({ weather })}
+          />
+        </Field>
+        <Field label="Período">
+          <Chips
+            values={DAY_PERIODS}
+            value={form.dayPeriod}
+            onChange={(dayPeriod) => onChange({ dayPeriod })}
+          />
+        </Field>
+      </OptionalDetails>
       <div className="field">
         <label className="check-label">
           <input
@@ -265,13 +277,6 @@ export function ReviewStep({
           />
           Permitir contato
         </label>
-      </div>
-      <div className="banner banner-info review-summary">
-        Município: <strong>{form.municipio || '—'}</strong> · Data: <strong>{form.date}</strong>
-        <br />
-        Espécie: <strong>{form.unknownSpecies ? 'Não identificada' : speciesName || '—'}</strong>
-        <br />
-        Mídia: <strong>{mediaCount}</strong> arquivo(s)
       </div>
       {error && <p className="error-text">{error}</p>}
     </>
