@@ -61,7 +61,7 @@ export default function Trash() {
   return (
     <div className="page">
       <p className="hint" style={{ marginBottom: '0.8rem' }}>
-        Registros removidos ficam preservados no banco e somem de todas as listagens públicas.
+        Avistamentos removidos ficam preservados no banco e somem de todas as listagens públicas.
         Restaurar devolve o registro exatamente ao status em que estava antes de ser removido.
       </p>
       {loading && <p className="center-note">Carregando…</p>}

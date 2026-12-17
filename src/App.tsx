@@ -1,13 +1,15 @@
 import { Suspense, lazy } from 'react'
-import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
-import { ShieldAlert, WifiOff } from 'lucide-react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { WifiOff } from 'lucide-react'
 import { useAuth } from './context/useAuth'
 import { useOnlineStatus } from './lib/useOnlineStatus'
 import NavBar from './components/NavBar'
+import AppHeader, { CARE_PATH } from './components/AppHeader'
 import ProtectedRoute from './components/ProtectedRoute'
 import Home from './pages/Home'
 import Explore from './pages/Explore'
 import Guide from './pages/Guide'
+import Search from './pages/Search'
 import GuideSection from './pages/GuideSection'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
@@ -20,9 +22,6 @@ const RecordDetail = lazy(() => import('./pages/RecordDetail'))
 const SpeciesManagement = lazy(() => import('./pages/SpeciesManagement'))
 const Admin = lazy(() => import('./pages/Admin'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
-/** Última seção do guia: como evitar acidentes e o que fazer em caso de picada. */
-const CARE_PATH = '/guia/como-evitar-acidentes'
-
 export default function App() {
   const { isAuthenticated, loading } = useAuth()
   const location = useLocation()
@@ -48,47 +47,7 @@ export default function App() {
           <WifiOff size={13} /> Você está offline — mostrando dados salvos anteriormente
         </div>
       )}
-      {!isLandingScreen && (
-        <header className="app-header">
-          <Link to="/" className="brand">
-            <span className="brand-mark">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M8 2C5 2 2 4 2 8s3 6 6 6 6-3 6-6-2-6-6-6z"
-                  stroke="white"
-                  strokeWidth="1.5"
-                  fill="none"
-                />
-                <path
-                  d="M5 8c0-1.7 1.3-3 3-3"
-                  stroke="white"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-            É uma cobra venenosa?
-          </Link>
-          <div className="flex-1" />
-          <Link to={CARE_PATH} className="header-sos" aria-label="Socorros">
-            <ShieldAlert size={18} /> Socorros
-          </Link>
-          {!isAuthenticated && (
-            <Link
-              to="/entrar"
-              style={{
-                color: 'var(--vermelho)',
-                fontWeight: 700,
-                fontSize: '0.85rem',
-                marginLeft: '0.8rem',
-                textDecoration: 'none',
-              }}
-            >
-              Entrar
-            </Link>
-          )}
-        </header>
-      )}
+      {!isLandingScreen && <AppHeader />}
       <main
         className="app-main"
         style={isLandingScreen ? { padding: 0, maxWidth: 'none' } : undefined}
@@ -100,6 +59,7 @@ export default function App() {
             <Route path="/explorar/especie/:id" element={<SpeciesDetail />} />
             <Route path="/mapa" element={<MapPage />} />
             <Route path="/registro/:id" element={<RecordDetail />} />
+            <Route path="/buscar" element={<Search />} />
             <Route path="/guia" element={<Guide />} />
             <Route path="/guia/:slug" element={<GuideSection />} />
             <Route

@@ -80,7 +80,7 @@ export default function StatsPanel({ onNavigate }: { onNavigate: (tab: AdminTab)
       <div>
         {quick && <QuickStatsGrid quick={quick} onNavigate={onNavigate} />}
         <p className="center-note">
-          Ainda não há registros para gerar estatísticas de avistamentos.
+          Ainda não há avistamentos para gerar estatísticas de avistamentos.
         </p>
       </div>
     )
@@ -129,7 +129,7 @@ export default function StatsPanel({ onNavigate }: { onNavigate: (tab: AdminTab)
     <div>
       {quick && <QuickStatsGrid quick={quick} onNavigate={onNavigate} />}
 
-      <h3 className="section-label">Registros por status</h3>
+      <h3 className="section-label">Avistamentos por status</h3>
       <div className="card" style={{ marginBottom: '1.2rem', padding: '1rem 0.5rem' }}>
         <ResponsiveContainer width="100%" height={220}>
           <BarChart data={byStatus}>
@@ -168,7 +168,7 @@ export default function StatsPanel({ onNavigate }: { onNavigate: (tab: AdminTab)
 
       {byMunicipio.length > 0 && (
         <>
-          <h3 className="section-label">Municípios com mais registros</h3>
+          <h3 className="section-label">Municípios com mais avistamentos</h3>
           <div className="card" style={{ marginBottom: '1.2rem', padding: '1rem 0.5rem' }}>
             <ResponsiveContainer width="100%" height={Math.max(180, byMunicipio.length * 36)}>
               <BarChart data={byMunicipio} layout="vertical" margin={{ left: 8 }}>
@@ -185,7 +185,7 @@ export default function StatsPanel({ onNavigate }: { onNavigate: (tab: AdminTab)
 
       {byMonth.length > 1 && (
         <>
-          <h3 className="section-label">Registros aprovados ao longo do tempo</h3>
+          <h3 className="section-label">Avistamentos aprovados ao longo do tempo</h3>
           <div className="card" style={{ marginBottom: '1.2rem', padding: '1rem 0.5rem' }}>
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={byMonth}>
@@ -275,7 +275,7 @@ function QuickStatsGrid({
     >
       <div className="stat-box pointer" onClick={() => onNavigate('aprovados')}>
         <span className="n">{quick.total_sightings}</span>
-        <span className="l">registros aprovados</span>
+        <span className="l">avistamentos aprovados</span>
       </div>
       <div className="stat-box pointer" onClick={() => onNavigate('especies')}>
         <span className="n">{quick.total_species}</span>

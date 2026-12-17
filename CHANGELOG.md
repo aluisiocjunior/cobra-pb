@@ -3,6 +3,38 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento
 [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.7.0] - 2026-12-19
+
+Navegação, orientação e legibilidade.
+
+### Adicionado
+
+- **Busca global** (`/buscar`, ícone no cabeçalho): espécies do catálogo e trechos do guia, sem
+  diferenciar acentos nem maiúsculas.
+- **Botão voltar** no cabeçalho das telas de detalhe (espécie, avistamento, seções do guia e
+  administração), com destino alternativo quando não há histórico.
+- **Guia:** atalhos por espécie no topo das seções longas, botão "voltar ao topo", numeração nos
+  botões Anterior/Próxima, destaque "Comece aqui" na primeira entrada do índice e "Em caso de
+  acidente" na última. As imagens do guia são pré-carregadas para uso offline (respeitando o modo
+  de economia de dados).
+- **Moderadores:** contador de avistamentos pendentes no ícone do Perfil.
+- Esqueletos de carregamento no catálogo, nas listas e nas páginas de detalhe.
+
+### Alterado
+
+- Vocabulário padronizado: "avistamentos" em todo o app (antes alternava com "registros") e
+  "Aguardando identificação" por extenso; "Espécie não identificada" nas listas.
+- Cabeçalho: "Entrar" virou ícone e o nome do app encolhe com reticências, sem quebrar em duas
+  linhas.
+- Legibilidade: texto secundário mais escuro (contraste de 3,3:1 para 4,7:1, acima do mínimo AA de
+  4,5:1) e legendas maiores.
+
+### Corrigido
+
+- Política de Privacidade: dizia que avistamentos publicados poderiam ser mantidos de forma
+  anônima após a exclusão da conta, mas a exclusão apaga tudo. O texto agora descreve o
+  comportamento real.
+
 ## [1.6.0] - 2026-12-19
 
 Navegação e primeiros contatos mais claros.

@@ -3,6 +3,7 @@ import { Eye, Pencil, Trash2 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { useFetch } from '../../lib/useFetch'
 import { useAuth } from '../../context/useAuth'
+import { ListSkeleton } from '../../components/Skeletons'
 import { EDITABLE_STATUSES } from '../../lib/options'
 import { STATUS_LABELS, type SightingStatus } from '../../lib/types'
 
@@ -57,7 +58,7 @@ export default function MySightings() {
 
   return (
     <div className="sighting-rows">
-      {loading && <p className="center-note">Carregando…</p>}
+      {loading && <ListSkeleton />}
       {!loading && sightings.length === 0 && (
         <p className="center-note">Nenhum avistamento registrado.</p>
       )}
@@ -67,7 +68,7 @@ export default function MySightings() {
             <div className="thumb">{s.photo && <img src={s.photo} alt="" />}</div>
             <div className="fill">
               <div className="row-title">
-                {s.confirmed?.common_name ?? s.suggested?.common_name ?? 'Espécie não informada'}
+                {s.confirmed?.common_name ?? s.suggested?.common_name ?? 'Espécie não identificada'}
               </div>
               <div className="row-subtitle">{s.municipio ?? '—'}</div>
               <span className={`status-tag status-${s.status}`}>{STATUS_LABELS[s.status]}</span>

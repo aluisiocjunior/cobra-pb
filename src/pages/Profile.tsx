@@ -26,7 +26,7 @@ export default function Profile() {
           className={tab === 'meus-registros' ? 'active' : ''}
           onClick={() => setParams({ tab: 'meus-registros' })}
         >
-          Registros
+          Avistamentos
         </button>
       </div>
       {isModeratorOrAdmin && (

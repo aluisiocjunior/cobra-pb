@@ -85,7 +85,7 @@ export default function Wizard({
             className="btn btn-primary rounded-full"
             onClick={() => navigate(editingOthers ? '/admin' : '/perfil?tab=meus-registros')}
           >
-            {editingOthers ? 'Voltar para administração' : 'Ver meus registros'}
+            {editingOthers ? 'Voltar para administração' : 'Ver meus avistamentos'}
           </button>
           {!isEdit && (
             <button

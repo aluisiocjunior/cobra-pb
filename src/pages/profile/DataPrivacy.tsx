@@ -60,7 +60,7 @@ export default function DataPrivacy() {
       ) : (
         <div className="banner banner-warn">
           <p>
-            Isso apaga <strong>sua conta, seu perfil e todos os seus registros e fotos</strong>,
+            Isso apaga <strong>sua conta, seu perfil e todos os seus avistamentos e fotos</strong>,
             inclusive os já publicados. A ação não pode ser desfeita.
           </p>
           <label htmlFor="confirm-delete">

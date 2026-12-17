@@ -1,8 +1,9 @@
-import { useParams, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import type { Species, SpeciesPhoto } from '../lib/types'
 import { useFetch } from '../lib/useFetch'
 import SpeciesStamp from '../components/SpeciesStamp'
+import { DetailSkeleton } from '../components/Skeletons'
 
 interface SpeciesPage {
   species: Species | null
@@ -42,7 +43,7 @@ export default function SpeciesDetail() {
   const species = data?.species ?? null
   const photos = data?.photos ?? []
   const municipios = data?.municipios ?? []
-  if (loading) return <p className="center-note">Carregando…</p>
+  if (loading) return <DetailSkeleton />
   if (!species) return <p className="center-note">Espécie não encontrada.</p>
 
   return (
@@ -54,9 +55,6 @@ export default function SpeciesDetail() {
           )}
         </div>
         {species.photo_caption && <p className="photo-caption">{species.photo_caption}</p>}
-        <Link to="/explorar" className="back-pill">
-          ← Espécies
-        </Link>
       </div>
       <div className="page">
         <SpeciesStamp venomous={species.venomous} confirmed />
@@ -102,7 +100,7 @@ export default function SpeciesDetail() {
         <div className="grid-2 mb-lg">
           <div className="card stat-card">
             <div className="stat-number">{data?.recordCount ?? 0}</div>
-            <div className="stat-label">REGISTROS</div>
+            <div className="stat-label">AVISTAMENTOS</div>
           </div>
           <div className="card stat-card">
             <div className="stat-number">{municipios.length}</div>
@@ -110,7 +108,7 @@ export default function SpeciesDetail() {
           </div>
         </div>
         {municipios.length > 0 && (
-          <Section title="Municípios com registro">{municipios.join(', ')}</Section>
+          <Section title="Municípios com avistamentos">{municipios.join(', ')}</Section>
         )}
 
         {species.references_list?.length > 0 && (

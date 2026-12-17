@@ -10,7 +10,7 @@ export default function SpeciesStamp({ venomous, confirmed, size = 'md' }: Props
         className="selo selo-aguardando"
         style={size === 'sm' ? { fontSize: '0.62rem' } : undefined}
       >
-        Aguardando ID
+        Aguardando identificação
       </span>
     )
   return venomous ? (

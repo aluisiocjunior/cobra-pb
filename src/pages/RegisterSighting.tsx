@@ -22,7 +22,7 @@ async function loadForEdit(editId: string, userId: string, isAdmin: boolean): Pr
   const record = data as SightingRecord | null
   if (error || !record) return { error: 'Registro não encontrado.' }
   if (record.user_id !== userId && !isAdmin) {
-    return { error: 'Você só pode editar seus próprios registros.' }
+    return { error: 'Você só pode editar seus próprios avistamentos.' }
   }
   if (!isAdmin && !EDITABLE_STATUSES.includes(record.status)) {
     return {

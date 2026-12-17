@@ -6,7 +6,7 @@
   --preto: #111111;
   --cinza-forte: #1a1a1a;
   --cinza-medio: #444444;
-  --cinza-fraco: #888888;
+  --cinza-fraco: #6e6e6e;
   --cinza-linha: #e8e8e8;
   --fundo: #f9f5ee;
   --fundo-card: #ffffff;
@@ -768,7 +768,7 @@ textarea.input {
 .photo-credit {
   margin: 0;
   padding: 0.25rem 0.6rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--cinza-fraco);
 }
 .photo-tile .photo-credit {
@@ -791,7 +791,7 @@ textarea.input {
 }
 .figure figcaption {
   margin-top: 0.35rem;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--cinza-fraco);
 }
 .figure-pair {
@@ -1232,21 +1232,8 @@ textarea.input {
 .photo-caption {
   margin: 0;
   padding: 0.4rem 1.1rem 0;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: var(--cinza-fraco);
-}
-.back-pill {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 0.3rem 0.8rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--preto);
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--cinza-linha);
-  border-radius: 999px;
 }
 .species-scientific {
   margin-top: -0.4rem;
@@ -1280,7 +1267,7 @@ textarea.input {
 .figure-caption,
 .guide-section .figure-caption {
   margin: 0.2rem 0 1rem;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--cinza-fraco);
 }
 
@@ -1502,4 +1489,215 @@ textarea.input {
 }
 .wizard-header .stepper .dot.current {
   background: var(--preto);
+}
+
+/* ── Atalhos e destaques do guia ─────────────────────────────────────── */
+.guide-chips {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  display: flex;
+  gap: 0.4rem;
+  margin: 0 -1.1rem 1rem;
+  padding: 0.5rem 1.1rem;
+  overflow-x: auto;
+  background: var(--fundo);
+  border-bottom: 1px solid var(--cinza-linha);
+}
+.guide-chips button {
+  flex-shrink: 0;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cinza-medio);
+  white-space: nowrap;
+  background: var(--branco);
+  border: 1px solid var(--cinza-linha);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.guide-section [id^='sp-'] {
+  scroll-margin-top: calc(var(--header-h) + 3.6rem);
+}
+.guide-toc-item.primary {
+  color: var(--branco);
+  background: var(--vermelho);
+  border-color: var(--vermelho);
+}
+.guide-toc-item.primary .guide-toc-number {
+  color: var(--vermelho);
+  background: var(--branco);
+}
+.guide-toc-item.urgent {
+  border-color: var(--vermelho);
+}
+.guide-toc-tag {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.guide-toc-item.urgent .guide-toc-tag {
+  color: var(--vermelho);
+}
+.back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(var(--nav-h) + 1rem);
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--branco);
+  background: var(--preto);
+  border: none;
+  border-radius: 50%;
+  box-shadow: var(--sombra);
+  cursor: pointer;
+}
+
+/* ── Cabeçalho: voltar, busca e entrar ───────────────────────────────── */
+.app-header .brand {
+  min-width: 0;
+}
+.app-header .brand-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.header-back {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 36px;
+  margin-left: -0.5rem;
+  color: var(--preto);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.header-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--cinza-medio);
+  text-decoration: none;
+}
+.header-login {
+  color: var(--vermelho);
+}
+.search-field {
+  position: relative;
+}
+.search-field .input {
+  padding-left: 2.1rem;
+}
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  color: var(--cinza-fraco);
+}
+.search-species {
+  padding: 0;
+  margin-bottom: 1rem;
+}
+.search-hits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.search-hits a {
+  display: block;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--cinza-medio);
+  text-decoration: none;
+  background: var(--branco);
+  border: 1px solid var(--cinza-linha);
+  border-radius: var(--radius-md);
+}
+.search-hit-section {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--vermelho);
+}
+
+/* Indicador de pendências de moderação */
+.bottom-nav a .nav-icon-pill {
+  position: relative;
+}
+.nav-badge {
+  position: absolute;
+  top: -2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--branco);
+  background: var(--vermelho);
+  border-radius: 999px;
+}
+
+/* ── Esqueletos de carregamento ──────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, var(--cinza-linha) 25%, #ece8df 37%, var(--cinza-linha) 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+}
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+.skeleton-card {
+  height: 210px;
+  border-radius: var(--radius-md);
+}
+.skeleton-list {
+  display: grid;
+  gap: 0.6rem;
+}
+.skeleton-row {
+  height: 68px;
+  border-radius: var(--radius-md);
+}
+.skeleton-photo {
+  aspect-ratio: 4 / 3;
+}
+.skeleton-line {
+  height: 14px;
+  border-radius: 7px;
+}
+.skeleton-line.short {
+  width: 40%;
+}
+.px-page {
+  padding: 0 1.1rem;
+}
+
+/* Com o botão voltar, só a marca aparece, para o cabeçalho caber em telas estreitas */
+.app-header.has-back .brand-name {
+  display: none;
 }

@@ -55,14 +55,14 @@ export default function GuideBlocks({ blocks, speciesIds }: Props) {
             )
           case 'subheading':
             return (
-              <h3 className="guide-heading-3" key={index}>
+              <h3 className="guide-heading-3" id={`sp-${index}`} key={index}>
                 {block.text}
               </h3>
             )
           case 'species': {
             const id = speciesIds.get(block.scientificName)
             return (
-              <h3 className="guide-heading-3" key={index}>
+              <h3 className="guide-heading-3" id={`sp-${index}`} key={index}>
                 {id ? (
                   <Link to={`/explorar/especie/${id}`} className="guide-species-link">
                     {block.text} <ChevronRight size={14} className="icon-inline" />

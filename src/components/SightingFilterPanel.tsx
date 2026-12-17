@@ -16,7 +16,7 @@ export default function SightingFilterPanel({ f, onClose }: { f: Filters; onClos
           marginBottom: '0.7rem',
         }}
       >
-        <strong className="text-base">Filtrar registros</strong>
+        <strong className="text-base">Filtrar avistamentos</strong>
         <button onClick={onClose} aria-label="Fechar filtros" className="icon-plain">
           <X size={18} />
         </button>

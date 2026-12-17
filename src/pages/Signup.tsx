@@ -114,7 +114,7 @@ export default function Signup() {
               checked={notifyEnabled}
               onChange={(e) => setNotifyEnabled(e.target.checked)}
             />
-            Quero receber notificações de novos registros
+            Quero receber notificações de novos avistamentos
           </label>
         </div>
         <div className="field">

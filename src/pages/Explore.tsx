@@ -7,6 +7,7 @@ import { useLoadMore } from '../lib/useLoadMore'
 import LoadMoreButton from '../components/LoadMoreButton'
 import GuideCatalog from '../components/GuideCatalog'
 import ExploreTabs from '../components/ExploreTabs'
+import { CardGridSkeleton, ListSkeleton } from '../components/Skeletons'
 import { useSightingFilters } from '../lib/useSightingFilters'
 import SightingFilterPanel from '../components/SightingFilterPanel'
 import SightingListItem from '../components/SightingListItem'
@@ -66,7 +67,11 @@ export default function Explore() {
         )}
       </div>
 
-      {loading && <p className="center-note">Carregando…</p>}
+      {loading && (
+        <div className="px-page">
+          {tab === 'catalogo' ? <CardGridSkeleton /> : <ListSkeleton />}
+        </div>
+      )}
 
       {!loading && tab === 'catalogo' && <GuideCatalog species={species} query={query} />}
 

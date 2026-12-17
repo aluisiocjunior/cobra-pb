@@ -9,6 +9,7 @@ import LoadMoreButton from '../components/LoadMoreButton'
 import { useAuth } from '../context/useAuth'
 import { useSightingFilters } from '../lib/useSightingFilters'
 import SpeciesCardLink from '../components/SpeciesCardLink'
+import { ListSkeleton } from '../components/Skeletons'
 import InstallBanner from '../components/InstallBanner'
 import SightingFilterPanel from '../components/SightingFilterPanel'
 import SightingListItem from '../components/SightingListItem'
@@ -69,7 +70,7 @@ export default function Home() {
         <div className="stat-grid" style={{ padding: '1rem 1.1rem 0', marginBottom: 0 }}>
           <Link to="/explorar?tab=registros" className="stat-box stat-box-link">
             <span className="n">{stats.total_sightings}</span>
-            <span className="l">registros</span>
+            <span className="l">avistamentos</span>
           </Link>
           <Link to="/explorar" className="stat-box stat-box-link">
             <span className="n">{stats.total_species}</span>
@@ -108,7 +109,7 @@ export default function Home() {
         ))}
       </div>
       <div className="section-title">
-        <h2>Registros recentes</h2>
+        <h2>Avistamentos recentes</h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
           <button
             className="btn btn-outline btn-sm btn-auto rounded"
@@ -130,11 +131,12 @@ export default function Home() {
         {f.filtered.map((r) => (
           <SightingListItem sighting={r} key={r.id} />
         ))}
+        {loading && recent.length === 0 && <ListSkeleton rows={3} />}
         {!loading && f.filtered.length === 0 && (
           <p className="center-note">
             {recent.length === 0
-              ? 'Ainda não há registros publicados.'
-              : 'Nenhum registro corresponde aos filtros selecionados.'}
+              ? 'Ainda não há avistamentos publicados.'
+              : 'Nenhum avistamento corresponde aos filtros selecionados.'}
           </p>
         )}
         <LoadMoreButton

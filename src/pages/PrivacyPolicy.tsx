@@ -80,9 +80,9 @@ export default function PrivacyPolicy() {
       <h2>5. Por quanto tempo guardamos seus dados</h2>
       <p>
         Enquanto sua conta estiver ativa. Se você excluir sua conta, seus dados pessoais (nome,
-        e-mail, telefone) são removidos; registros de avistamentos já aprovados e publicados podem
-        ser mantidos de forma anonimizada, para preservar o valor científico e histórico do mapa
-        colaborativo.
+        e-mail, telefone), seus avistamentos e as fotos e vídeos enviados por você são apagados
+        definitivamente, inclusive os já publicados. O histórico de ações de moderação pode ser
+        mantido, sem identificar quem as realizou.
       </p>
 
       <h2>6. Seus direitos (LGPD)</h2>
@@ -92,12 +92,12 @@ export default function PrivacyPolicy() {
           Acessar e corrigir seus dados — diretamente em <Link to="/perfil">Perfil</Link>.
         </li>
         <li>
-          Editar ou excluir seus próprios registros de avistamento — em{' '}
-          <Link to="/perfil?tab=meus-registros">Meus registros</Link>.
+          Editar ou excluir seus próprios avistamentos — em{' '}
+          <Link to="/perfil?tab=meus-registros">Perfil &gt; Avistamentos</Link>.
         </li>
         <li>Ativar ou desativar notificações e a exibição pública do seu telefone — em Perfil.</li>
-        <li>Solicitar a exclusão completa da sua conta e dos seus dados pessoais.</li>
-        <li>Solicitar uma cópia dos dados que temos sobre você.</li>
+        <li>Excluir sua conta e todos os seus dados — em Perfil &gt; Meus dados.</li>
+        <li>Baixar uma cópia dos dados que temos sobre você — em Perfil &gt; Meus dados.</li>
       </ul>
       <p>
         Para solicitar exclusão de conta ou esclarecer dúvidas sobre seus dados, entre em contato

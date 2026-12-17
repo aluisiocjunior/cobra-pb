@@ -128,7 +128,7 @@ export default function MapPage() {
         <div>
           <h1>Mapa de avistamentos</h1>
           <p style={{ fontSize: '0.88rem', margin: 0 }}>
-            Registros aprovados. Localização aproximada por segurança.
+            Avistamentos aprovados. Localização aproximada por segurança.
           </p>
         </div>
         <button
@@ -150,7 +150,7 @@ export default function MapPage() {
               marginBottom: '0.7rem',
             }}
           >
-            <strong className="text-base">Filtrar registros</strong>
+            <strong className="text-base">Filtrar avistamentos</strong>
             <button onClick={() => setShowFilters(false)} className="icon-plain">
               <X size={18} />
             </button>
@@ -260,7 +260,7 @@ export default function MapPage() {
       {!loading && filtered.length === 0 && (
         <p className="center-note">
           {sightings.length === 0
-            ? 'Ainda não há registros no mapa.'
+            ? 'Ainda não há avistamentos no mapa.'
             : 'Nenhum registro corresponde aos filtros selecionados.'}
         </p>
       )}

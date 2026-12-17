@@ -2,7 +2,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom'
 
 const TABS = [
   { key: 'catalogo', label: 'Espécies', to: '/explorar?tab=catalogo' },
-  { key: 'registros', label: 'Registros', to: '/explorar?tab=registros' },
+  { key: 'registros', label: 'Avistamentos', to: '/explorar?tab=registros' },
   { key: 'mapa', label: 'Mapa', to: '/mapa' },
 ]
 

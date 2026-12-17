@@ -41,7 +41,7 @@ export default function Login() {
       <div style={{ flex: 1, padding: '1.8rem 1.4rem' }}>
         <h2 style={{ marginBottom: '0.3rem' }}>Entrar</h2>
         <p style={{ marginBottom: '1.8rem', fontSize: '0.92rem' }}>
-          Entre para registrar avistamentos e acompanhar seus registros.
+          Entre para registrar avistamentos e acompanhar seus avistamentos.
         </p>
         <form onSubmit={handleSubmit}>
           <div className="field">

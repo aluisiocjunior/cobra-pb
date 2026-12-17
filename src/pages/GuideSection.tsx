@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Phone } from 'lucide-react'
 import { GUIDE_SECTIONS, GUIDE_TITLE, type GuideBlock } from '../content/guide'
+import BackToTop from '../components/BackToTop'
 import { fetchCatalog, usePageContent } from '../lib/queries'
 import { useFetch } from '../lib/useFetch'
 import GuideBlocks from './guide/GuideBlocks'
@@ -49,6 +50,10 @@ export default function GuideSection() {
   const hasHeading = first.type !== 'p' && first.type !== 'figure'
   const heading = hasHeading ? first.text : section.label
   const body = hasHeading ? rest : section.blocks
+  // Atalhos para as espécies da seção (o texto do guia não muda; é só navegação).
+  const shortcuts = body.flatMap((block, i) =>
+    block.type === 'species' ? [{ id: `sp-${i}`, label: block.text.split(' (')[0] }] : [],
+  )
 
   return (
     <div className="page guide-section">
@@ -59,23 +64,39 @@ export default function GuideSection() {
           <Phone size={20} /> LIGAR PARA O SAMU — 192
         </a>
       )}
+      {shortcuts.length > 1 && (
+        <nav className="guide-chips" aria-label="Espécies desta seção">
+          {shortcuts.map((shortcut) => (
+            <button
+              key={shortcut.id}
+              type="button"
+              onClick={() =>
+                document.getElementById(shortcut.id)?.scrollIntoView({ behavior: 'smooth' })
+              }
+            >
+              {shortcut.label}
+            </button>
+          ))}
+        </nav>
+      )}
       {isCare ? <CareText blocks={body} /> : <GuideBlocks blocks={body} speciesIds={speciesIds} />}
       <nav className="guide-pager">
         {previous ? (
           <Link to={`/guia/${previous.slug}`}>
-            <ChevronLeft size={16} /> {previous.label}
+            <ChevronLeft size={16} /> {index}. {previous.label}
           </Link>
         ) : (
           <span />
         )}
         {next ? (
           <Link to={`/guia/${next.slug}`}>
-            {next.label} <ChevronRight size={16} />
+            {index + 2}. {next.label} <ChevronRight size={16} />
           </Link>
         ) : (
           <Link to="/guia">{GUIDE_TITLE}</Link>
         )}
       </nav>
+      <BackToTop />
     </div>
   )
 }

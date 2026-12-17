@@ -11,6 +11,7 @@ import {
   type SightingStatus,
 } from '../lib/types'
 import SpeciesStamp from '../components/SpeciesStamp'
+import { DetailSkeleton } from '../components/Skeletons'
 
 const REPORT_REASONS = [
   'Localização incorreta',
@@ -157,7 +158,7 @@ export default function RecordDetail() {
       })
   }, [id, session])
 
-  if (loading) return <p className="center-note">Carregando…</p>
+  if (loading) return <DetailSkeleton />
   if (notFound || !record) return <p className="center-note">Registro não encontrado.</p>
   return (
     <div>
@@ -241,7 +242,7 @@ export default function RecordDetail() {
           </span>
         )}
         <h1 className="mt-sm">
-          {record.species_display_name ?? record.reported_name ?? 'Espécie não informada'}
+          {record.species_display_name ?? record.reported_name ?? 'Espécie não identificada'}
         </h1>
         {!record.identification_confirmed && (
           <p style={{ fontSize: '0.82rem', color: 'var(--cinza-fraco)', margin: '0 0 1rem' }}>
@@ -270,7 +271,7 @@ export default function RecordDetail() {
           </div>
         )}
         <Link to="/explorar?tab=registros" style={{ fontSize: '0.82rem', fontWeight: 600 }}>
-          ← Registros
+          ← Avistamentos
         </Link>
 
         {session && (
